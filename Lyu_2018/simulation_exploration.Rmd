@@ -1,6 +1,6 @@
 ---
 title: "Lyu 2018: allocation, scenario performance and assumption stress tests"
-date: "2026-11-12"
+date: "2026-11-16"
 output:
   html_document:
     toc: true
@@ -576,18 +576,61 @@ that happen to be explored. A true-safe sequence has all three risks below
 .35, following Table 3's truth definition. This differs from posterior
 safety monitoring during a trial.
 
-```{r stress-assumption-audit}
-a <- stress_audit_table[7:10,]
-knitr::kable(data.frame(Scenario=a$scenario,
-  Dose_increasing=a$dose_monotone,Cycle_nondecreasing=a$cycle_nondecreasing,
-  Intensity_reversals=paste0(a$inversions,"/",a$pairs),
-  Safe_pair_reversals=paste0(a$safe_inversions,"/",a$safe_pairs),
-  Max_TPC_reversal=round(a$max_inversion,5)),
-  col.names=c("Scenario","Dose monotone","Cycle nondecreasing","Intensity reversals","Safe-pair reversals","Max TPC reversal"))
+The first figure shows **cycle** on the horizontal axis and true DLT
+probability on the vertical axis, with a separate line for each fixed dose.
+This makes the time trend at the same dose visible: risks increase in S7
+and S8, decrease in S9, and rise then fall in S10. No increasing trend over
+cycles is imposed on these plots.
+
+```{r stress-dose-cycle-curves, fig.width=14, fig.height=9, fig.cap='True cycle-specific DLT risk at each fixed dose for the four new scenarios. The horizontal axis is cycle; colors and symbols identify dose levels. The dashed line is the .35 component-risk boundary used to classify true-safe sequences. S7 and S8 increase across cycles; S9 decreases; S10 rises and then recovers.'}
+op <- par(mfrow=c(2,2),mar=c(4.2,4.8,3.5,1),cex=.95)
+stress_probabilities <- stress_truth(stress_parameters)
+dose_colors <- c("#276FBF","#27885E","#8955B8")
+for(id in 7:10) {
+  p <- stress_probabilities[[id]]
+  plot(NA,xlim=c(.9,3.1),ylim=c(0,.65),xaxt="n",yaxt="n",
+       xlab="Cycle",ylab="True cycle-specific DLT probability",
+       main=paste0("S",id,": ",stress_parameters$label[id]))
+  axis(1,at=1:3,labels=paste0("C",1:3));axis(2,at=seq(0,.6,.1),las=1)
+  abline(h=.35,lty=2,col="#A36B6B")
+  for(d in 1:3) lines(1:3,p[d,],type="b",pch=c(16,17,15)[d],
+                      col=dose_colors[d],lwd=2,cex=1.1)
+  legend("topleft",legend=paste("Dose",1:3),col=dose_colors,
+         pch=c(16,17,15),lty=1,lwd=2,ncol=3,bty="n",cex=.85)
+}
+par(op)
 ```
 
-Among the 42 different-intensity pairs of nonincreasing sequences, S7 and
-S8 each have one reversal; S9 and S10 have none.
+The second figure places **dose sequences** on the horizontal axis and true
+TPC on the vertical axis. TPC belongs to a full sequence, so a single dose
+level cannot serve as its horizontal coordinate. All 27 sequences are shown,
+including sequences with later escalation. Restricting this display to the
+ten nonincreasing sequences would hide the unrestricted optima 122 and 213
+in S9 and S10. The display order groups sequences by intensity and then their
+dose labels; it is not a claim that their true TPC is monotone in that order.
+
+```{r stress-true-tpc-spectrum, fig.width=15, fig.height=10, fig.cap='True TPC for all 27 dose sequences, with dose-sequence labels on the horizontal axis. Blue: true-safe; red: at least one component risk is .35 or higher. Gold circles mark the best safe nonincreasing sequences; purple stars mark the unrestricted best safe sequences. A star over a gold circle means the two optima coincide. Shading shows the EI and the dashed line marks target .30; points are not joined.'}
+op <- par(mfrow=c(2,2),mar=c(6.2,4.5,3.5,1),cex=.95)
+for(id in 7:10) {
+  a <- stress_sequences(stress_probabilities[[id]])
+  a <- a[order(a$intensity,a$sequence),]
+  x <- seq_len(nrow(a))
+  plot(NA,xlim=c(.4,nrow(a)+.6),ylim=c(0,.65),xaxt="n",yaxt="n",
+       xlab="Dose sequence (all 27)",ylab="True TPC",
+       main=paste0("S",id,": ",stress_parameters$label[id]))
+  rect(0,.25,nrow(a)+1,.35,col="#EDF0F2",border=NA)
+  abline(h=.30,lty=2,col="#52636F")
+  axis(1,at=x,labels=short_sequence(a$sequence),las=2,cex.axis=.72)
+  axis(2,at=seq(0,.6,.1),las=1)
+  points(x,a$q,pch=21,bg=ifelse(a$safe,"#276FBF","#CE4B4B"),cex=1.05)
+  points(x[a$optimal_down],a$q[a$optimal_down],pch=21,bg="#D5A021",cex=1.8)
+  points(x[a$optimal_all],a$q[a$optimal_all],pch=8,col="#8955B8",cex=2,lwd=1.8)
+  legend("topleft",legend=c("Safe","Unsafe","Best nonincreasing","Best unrestricted"),
+         pch=c(21,21,21,8),pt.bg=c("#276FBF","#CE4B4B","#D5A021",NA),
+         col=c("black","black","black","#8955B8"),ncol=2,bty="n",cex=.78)
+}
+par(op)
+```
 
 ## Adjust the truth curves
 
@@ -703,14 +746,14 @@ The delayed global rule and fallback remain documented benchmark conventions,
 not verified author implementations. The run checks all 18 recorded clinical
 and generator settings against the saved original run before saving results.
 
-Let $\mathcal S_{\mathrm{safe}}$ contain sequences with all component risks
-below .35, and let $\mathcal S_{\downarrow}$ be its nonincreasing subset.
+Let $S_{\mathrm{safe}}$ contain sequences with all component risks
+below .35, and let $S_{\downarrow}$ be its nonincreasing subset.
 We evaluate both
 
 $$
-\mathcal O_{\downarrow}=\arg\min_{s\in\mathcal S_{\downarrow}}|q(s)-.30|,
+O_{\downarrow}=\arg\min_{s\inS_{\downarrow}}|q(s)-.30|,
 \qquad
-\mathcal O_{\mathrm{all}}=\arg\min_{s\in\mathcal S_{\mathrm{safe}}}|q(s)-.30|.
+O_{\mathrm{all}}=\arg\min_{s\inS_{\mathrm{safe}}}|q(s)-.30|.
 $$
 
 The first respects BaSyc's recommendation class. The second diagnoses the
@@ -818,70 +861,6 @@ Unsafe exposure is a ratio of evaluated patient-cycles, not a trial probability.
 Early stopping is separated from final no recommendation and fallback use.
 These four scenarios change both marginal risks and exploration difficulty;
 performance differences alone cannot identify a causal effect of PAVA.
-
-## What the four results show
-
-```{r stress-interpretation, results='asis', eval=stress_available}
-s7 <- subset(stress_summary,scenario==7)
-s8 <- subset(stress_summary,scenario==8)
-s9 <- subset(stress_summary,scenario==9)
-s10 <- subset(stress_summary,scenario==10)
-cat(sprintf('**S7 and S8: exploration is the main ceiling on selection.** The true optima 222 and 331 were observed in %s and %s of trials, respectively. Overall optimal selection was %s and %s; conditional on observation, it was %s and %s. Failure to observe the optimum therefore explains most selection failures. Both scenarios contain only true-safe cells, so zero unsafe recommendation/exposure is guaranteed by construction. Early stopping still occurred in %s and %s under the unchanged posterior rules.\n\n',
- percent(s7$coverage),percent(s8$coverage),percent(s7$optimal_down),percent(s8$optimal_down),
- percent(s7$conditional_pcs),percent(s8$conditional_pcs),percent(s7$early_stop),percent(s8$early_stop)))
-
-# A true order reversal can constrain PAVA only if both paths are observed
-# and survive screening. Joint observation is a necessary, insufficient check.
-joint_reversal <- data.frame(scenario=7:10,trials=integer(4))
-for(id in 7:10) {
- z <- subset(stress_data$sequence_truth,scenario==id)
- reversed <- which(outer(z$intensity,z$intensity,'<') &
-   outer(z$q,z$q,function(a,b)a-b>1e-12) & outer(z$safe,z$safe,'&'),arr.ind=TRUE)
- paths <- subset(stress_data$paths,scenario==id)
- by_sequence <- lapply(split(paths$trial,paths$sequence),unique)
- observed <- integer()
- if(nrow(reversed)) for(k in seq_len(nrow(reversed)))
-   observed <- union(observed,intersect(by_sequence[[z$sequence[reversed[k,1]]]],
-                                         by_sequence[[z$sequence[reversed[k,2]]]]))
- joint_reversal$trials[joint_reversal$scenario==id] <- length(observed)
-}
-cat(sprintf('**How often is the misspecified order exposed to data?** A reversed pair of true-safe sequences was jointly observed in only %s of S7 trials and %s of S8 trials. Final posterior screening may reduce these sets further. Thus these 15-patient experiments reveal a substantial exploration limitation; their low selection rates do not establish that intensity misspecification or PAVA caused the failures.\n\n',
- percent(joint_reversal$trials[1]/stress_n),percent(joint_reversal$trials[2]/stress_n)))
-cat(sprintf('**S9: the nonincreasing recommendation restriction is structurally costly.** The design selected its best allowed safe sequence, 111, in %s of trials. The unrestricted optimum, 122, cannot be recommended. Unsafe recommendations occurred in %s, and %s of evaluated cycles used cells with true risk at least .35. Decreasing cycle toxicity makes safe later escalation relevant, while the unchanged final class excludes it.\n\n',
- percent(s9$optimal_down),percent(s9$unsafe),percent(s9$unsafe_exposure)))
-cat(sprintf('**S10: recovery creates a second restriction problem.** The best allowed safe sequence, 211, was selected in %s of trials, while unrestricted 213 is unavailable to the final selector. Unsafe recommendation was %s. D2/C2 has risk .351, only .001 above the .35 truth boundary; its classification should be read alongside the more toxic early D3 cells in the heatmap. This scenario violates global intensity order, but not order between two true-safe paths.\n\n',
- percent(s10$optimal_down),percent(s10$unsafe)))
-```
-
-## Functions called and rerunning
-
-`stress_probability()` generates the risk matrix; `stress_sequences()` and
-`stress_audit()` enumerate the truth and its assumptions.
-`run_assumption_stress()` calls **the existing `simulate_table3()`**, which
-calls `run_basyc()` and `select_mts()` with the original saved settings.
-`summarize_assumption_stress()` summarizes saved data only. The simulator's
-new optional `truth` argument changes input risks, not trial decisions.
-Fixed per-trial seeds preserve worker-count independence and the original
-six-scenario behavior. New seeds follow the same rule, using scenario IDs 7--10.
-
-From a **local terminal** in the shared project folder:
-
-```bash
-bash unity.sh 10000 auto 2018 stress
-```
-
-This uploads changed sources, gives Unity the exact original saved benchmark,
-requests available Slurm cores, runs the four scenarios, downloads the single
-`data/assumption_stress.rds`, and renders this Rmd. The original `table3.rds`
-is retained. On an allocated compute node, the equivalent R command is:
-
-```bash
-Rscript --vanilla Lyu_2018/R/assumption_stress.R 10000 32 2018
-```
-
-Knitting this document never starts a simulation. The source checksums,
-clinical-setting comparison, scenario inputs, full trial/cell/completed-path
-records, runtime and Slurm metadata are stored together in the RDS.
 
 # References
 
