@@ -1,0 +1,303 @@
+/* Turn off vertical centering behavior more aggressively */
+
+.reveal .slides section {
+
+  top: 0 !important;
+
+  padding-top: 45px !important;
+
+  padding-bottom: 45px !important;
+
+  padding-left: 50px !important;
+
+  padding-right: 50px !important;
+
+  box-sizing: border-box;
+
+}
+
+/* Slide title */
+
+.reveal h2 {
+  margin-top: 0 !important;
+  margin-bottom: 0.55em !important;
+  padding-top: 0 !important;
+  font-size: 1.3em;
+}
+
+.reveal h3 {
+
+  font-size: 1em;
+
+}
+
+/* Body text */
+
+.reveal {
+
+  font-size: 22px;
+
+}
+
+/* MathJax: avoid clipping. Only display math ($$ ... $$) gets larger glyphs;
+   the display wrapper keeps its own font-size so its frame/margins are unchanged. */
+.reveal mjx-container,
+.reveal .MathJax,
+.reveal .MathJax_Display {
+  overflow: visible !important;
+}
+/* MathJax 2 (rendered HTML) */
+.reveal .MathJax_Display .MathJax {
+  font-size: 120% !important;
+}
+/* MathJax 3 (VS Code preview) */
+.reveal mjx-container[display="true"] {
+  font-size: 1.9em !important;
+  margin: 8px 0 !important;
+}
+
+/* Give lines enough height so hats/tildes are not clipped */
+.reveal p,
+.reveal li {
+  line-height: 1.2;
+}
+
+/* Avoid clipping hats/tildes near line tops */
+
+.reveal p,
+.reveal li,
+.reveal h2 {
+  line-height: 1.2;
+}
+
+/* Footer */
+
+.reveal .footer {
+  font-size: 0.4em;
+  color: #999;
+  bottom: 18px;
+}
+
+/* Custom title slide */
+.reveal .title-slide-custom {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  height: 100%;
+  padding: 0 !important;
+}
+
+/* Hide empty h2 on title slide */
+.reveal .title-slide-custom h2 {
+  display: none;
+}
+
+/* Main title */
+.reveal .big-title {
+  font-size: 1.8em;
+  font-weight: 400;
+  line-height: 1;
+  max-width: 1200px;
+}
+
+/* Optional subtitle */
+.reveal .subtitle {
+  font-size: 0.9em;
+  margin-top: 1.2em;
+  opacity: 0.75;
+}
+
+.reveal ul ul {
+  list-style-type: circle;
+}
+
+/* Dark Reveal layout for the multicycle design deck. */
+:root {
+  --r-background-color: #090b0f;
+  --r-main-color: #eef3f7;
+  --r-heading-color: #f8fbff;
+  --r-link-color: #9ce5d5;
+}
+.reveal {
+  font-size: 28px;
+  --accent: #9ce5d5;
+  --warm: #ffd48e;
+  --muted: #b5c2d0;
+}
+.reveal-viewport { background: var(--r-background-color); }
+.reveal .slides section {
+  padding: 52px 66px !important;
+  text-align: left;
+}
+.reveal .slides section.title-slide-custom {
+  padding: 52px 66px !important;
+  text-align: center !important;
+}
+.reveal h2 { font-size: 1.48em; }
+.reveal p, .reveal li { line-height: 1.32; }
+.reveal ul { margin-left: 1.2em; }
+.reveal li { margin: .34em 0; }
+.reveal li::marker, .reveal strong { color: var(--accent); }
+.reveal mark {
+  background: #20332f;
+  color: var(--accent);
+  padding: .02em .2em;
+}
+.reveal mjx-container[display="true"] {
+  font-size: 1em !important;
+  margin: .5em 0 !important;
+}
+.reveal table { margin: .5em auto; font-size: .8em; }
+.reveal table :is(td, th) { border-color: #445364; }
+.reveal .callout-line {
+  border-left: 4px solid var(--accent);
+  padding: .08em .75em;
+  margin-top: .55em;
+  background: #141f26;
+  font-size: .84em;
+}
+.reveal .small { font-size: .8em; color: var(--muted); }
+.reveal .small p { margin: .4em 0; }
+.reveal .flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: .45em;
+  margin: .45em 0 .8em;
+  font-size: .83em;
+}
+.reveal .flow .step {
+  padding: .65em .35em;
+  border: 1px solid #466174;
+  border-radius: .25em;
+  background: #141f26;
+  text-align: center;
+}
+.reveal .flow .arrow { color: var(--accent); }
+.reveal .big-title { font-size: 1.95em; line-height: 1.14; font-weight: 600; }
+.reveal .subtitle { color: var(--accent); opacity: 1; }
+.reveal pre { font-size: .57em; }
+.reveal pre code { max-height: 400px; }
+/* Compact methods pages with extra width for formula and rule panels. */
+.reveal section.methods {
+  font-size: .96em;
+}
+.reveal section.methods h2 {
+  font-size: 1.6em;
+  margin-bottom: .65em !important;
+}
+.reveal section.methods p:has(> .panel-heading) {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 .35em;
+}
+.reveal section.methods .method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px;
+  margin: .8em 0 .55em;
+  align-items: start;
+}
+.reveal section.methods .notation-grid {
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+}
+.reveal section.methods .admissibility-grid {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+}
+.reveal section.methods .method-grid > div > :last-child { margin-bottom: 0; }
+.reveal section.methods .method-grid p:not(:first-child):has(> .panel-heading) { margin-top: .75em; }
+.reveal section.methods .method-grid table {
+  margin: .25em 0 .65em;
+  width: 100%;
+}
+.reveal section.methods .notation-grid table :is(td, th) {
+  padding: .26em .35em;
+}
+.reveal section.methods .math-focus {
+  border-left: 4px solid var(--accent);
+  background: #141f26;
+  padding: .22em .6em;
+  font-size: 1.08em;
+}
+.reveal section.methods .method-grid math[display=block] { font-size: .98em; }
+.reveal .slides section > img.r-stretch {
+  max-width: 96% !important;
+  height: auto !important;
+}
+
+/* Separate prose, formula callouts, and adjacent panels. */
+.reveal { font-size: 24px; }
+.reveal .slides section.methods { font-size: 1em; }
+.reveal .slides section h2,
+.reveal .slides section.methods h2 { font-size: 36px; margin-bottom: .82em !important; }
+.reveal section p { margin: .68em 0; }
+.reveal section.methods .method-grid { gap: 70px; margin: 1.1em 0 .8em; }
+.reveal section.methods .method-grid p:has(> .panel-heading) { margin-bottom: .65em; }
+.reveal section.methods .method-grid p:not(:first-child):has(> .panel-heading) {
+  margin-top: 1.05em;
+}
+.reveal .slides section blockquote {
+  box-sizing: border-box;
+  width: 100%;
+  margin: .85em 0;
+  padding: .3em .55em;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  background: #141f26;
+  color: inherit;
+  font-style: normal;
+  box-shadow: none;
+  text-align: center;
+}
+.reveal .slides section blockquote p { margin: 0; }
+.reveal .slides section blockquote math[display=block] { font-size: 28px; }
+.reveal .slides section .method-grid blockquote math[display=block] { font-size: 24px; }
+.reveal section.methods .math-focus { padding: 0; border: 0; background: none; }
+.reveal section.methods .math-focus blockquote math[display=block] { font-size: 31px; }
+
+.reveal section.methods .cycle-two-example {
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  gap: 38px;
+}
+.reveal .cycle-two-example img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Keep the two recursion tables together on slide 7. */
+.reveal .slides section.frontier-recursion h2 { margin-bottom: .55em !important; }
+.reveal .slides section.frontier-recursion p { margin: .44em 0; }
+.reveal .slides section.frontier-recursion table { width: 100%; margin: .32em 0; }
+.reveal .slides section.frontier-recursion table :is(td, th) { padding: .23em .45em; }
+
+/* Reserve more width for the two outcome or value columns. */
+.reveal .slides section table:has(thead tr > :nth-child(3):last-child) {
+  width: 100%;
+  table-layout: fixed;
+}
+.reveal .slides section table:has(thead tr > :nth-child(3):last-child) thead th:nth-child(1) {
+  width: 22% !important;
+}
+.reveal .slides section table:has(thead tr > :nth-child(3):last-child) thead th:nth-child(2),
+.reveal .slides section table:has(thead tr > :nth-child(3):last-child) thead th:nth-child(3) {
+  width: 39% !important;
+}
+.reveal .slides section table:has(thead tr > :nth-child(3):last-child) col { width: auto !important; }
+.reveal .flow { grid-template-columns: 0.6fr auto 1.2fr auto 1.2fr; }
+
+.reveal section.methods .budget-teaching-grid {
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  gap: 30px;
+  font-size: .93em;
+}
+.reveal section.methods .budget-teaching-grid img { margin: 0; }
+.reveal section.methods .budget-teaching-grid p { margin: .42em 0; }
+.reveal .slides section.budget-teaching h2 { margin-bottom: .53em !important; }
+.reveal section.budget-teaching .budget-teaching-grid { margin: .65em 0 .35em; }
+
+.reveal .slides section.q-teaching p { margin: .48em 0; }
+.reveal .slides section.q-teaching table { width: 100%; margin: .4em 0; }
+.reveal .slides section.q-teaching table :is(td, th) { padding: .22em .48em; }
+.reveal section.methods .budget-teaching-grid p { margin: .3em 0; }
