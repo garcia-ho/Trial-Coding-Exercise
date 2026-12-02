@@ -10,6 +10,21 @@ format:
     slide-number: c/t
     embed-resources: false
     html-math-method: mathml
+    include-in-header:
+      text: |
+        <style>
+        .reveal .slides section.policy-example,
+        .reveal .slides section.budget-teaching,
+        .reveal .slides section.q-teaching { padding-top: 42px !important; font-size: 22px; }
+        .reveal .slides section.policy-example h2,
+        .reveal .slides section.budget-teaching h2,
+        .reveal .slides section.q-teaching h2 { margin-bottom: .48em !important; }
+        .reveal .slides section.policy-example table { margin: .35em auto; }
+        .reveal .slides section.policy-example table :is(td, th) { padding: .23em .42em; }
+        .reveal .slides section.budget-teaching blockquote,
+        .reveal .slides section.q-teaching blockquote { margin: .45em 0; }
+        .reveal .slides section.budget-teaching .budget-teaching-grid { margin-top: .4em; }
+        </style>
 execute:
   echo: false
   message: false
@@ -45,7 +60,7 @@ theme_set(theme_minimal(base_size = 16) +
 
 The allocation policy $\pi$ **maximizes expected drug delivered** over the remaining treatment cycles. 
 
-- Each dose decision uses the all-patient's observed history.
+- Each dose decision uses the patient's recorded treatment and DLT history.
 
 <div style="height: 1em;"></div>
 
@@ -81,14 +96,14 @@ The model governs the guarantee. The probability of any patient reaching the
 threshold across the full trial is a different estimand.
 :::
 
-## Bayesian logistic model for recurrent DLTs {.methods}
+## Logistic working model for recurrent DLTs {.methods}
 
 > $$
 > p_{\hat\theta}(h_j,d)=P_{\hat\theta}(Y_j=1\mid h_j,d)
 > =\operatorname{logit}^{-1}\!\left\{\hat\alpha+\hat\beta x(d)+\hat\gamma R_j+\hat\eta C_j\right\}.
 > $$
 
-<div style="height: 1em;"></div>
+<div style="height: 0.5em;"></div>
 
 :::: {.method-grid}
 ::: {.method-panel}
@@ -120,10 +135,10 @@ The update uses $R_{j+1}=\lambda_YR_j+y$ and $C_{j+1}=\lambda_DC_j+x(d)$.
 :::
 ::::
 
-<div style="height: 1em;"></div>
+<div style="height: 0.5em;"></div>
 
 ::: {.callout-line}
-$\hat\theta$ updates as new data becomes available. $x(d)$ is the scaled current dose.
+$\hat\theta$ is the parameter vector used for prediction. $x(d)$ is the scaled current dose. The worked example and simulation hold $\hat\theta$ fixed.
 :::
 
 ## Conditional value and risk budgets {.methods}
@@ -182,7 +197,7 @@ Probability budget: $b_j\in[0,1]$. $b_1=\epsilon$.
 
 - At $r\ge m$, discontinue. 
 
-- Below $m$, **permanent STOP** remains available with zero future dose or zero additional count risk.
+- Below $m$, **permanent STOP** remains available with zero future dose and zero additional count risk under the working stopping convention.
 :::
 
 ::: {.method-panel}
@@ -201,13 +216,13 @@ Probability budget: $b_j\in[0,1]$. $b_1=\epsilon$.
 
 [Cohort opening rule]{.panel-heading}
 
-- Cohort 1 starts at L. Later cohorts may open one higher start after **three evaluable first-cycle outcomes** at the immediately lower starting dose. Use Q to choose among open levels. 
+- Cohort 1 starts at L if feasible. Later cohorts may open one higher start after **three evaluable first-cycle outcomes** at the immediately lower starting dose. Use Q to choose among open levels. 
 
 :::
 ::::
 
 
-## Adaptive policy from cycle 2 {.methods}
+## Adaptive policy from cycle 2 {.methods .policy-example}
 
 - **Plan** means a deterministic continuation policy. A policy from enrollment covers every reachable history. 
 
@@ -216,7 +231,6 @@ Probability budget: $b_j\in[0,1]$. $b_1=\epsilon$.
 > $$
 > \pi_{h_2}=(d_2,d_3^{(0)},d_3^{(1)})\quad\text{or}\quad\pi_{h_2}=S=\mathrm{STOP}.
 > $$
-<div style="height: 0.6em;"></div>
 
 Here $d_3^{(y)}$ is the cycle-3 action if the cycle-2 outcome is $Y_2=y$.
 
@@ -230,6 +244,7 @@ Here $d_3^{(y)}$ is the cycle-3 action if the cycle-2 outcome is $Y_2=y$.
 For example, $(M,H,L)$ gives M now, then H if $Y_2=0$ or L if $Y_2=1$. 
 
 - There are **18 policies** before applying $p_{\hat\theta}(h,d)\le\tau$ and the inherited risk budget $b_2$.
+- **Working example:** Keep $\hat\theta$ fixed through slides 5–9. In a learning trial, keep updating $\hat\theta$.
 
 ::: {.notes}
 The table exhausts the deterministic choices for these two remaining cycles
@@ -241,7 +256,7 @@ probabilities to compare three plans from the same starting state.
 
 ## Risk–value frontier at cycle 2 {.methods}
 
-- Compare three policies that start with M in cycle 2, using the state on slide 5 and the inherited budget $b_2=1.2\%$ from slide 8.
+- Compare three policies that start with M in cycle 2, using the state on slide 5 and the inherited budget $b_2=1.2\%$.
 
 :::: {.method-grid .cycle-two-example}
 ::: {.method-panel}
@@ -300,8 +315,12 @@ $$
 ::: {.notes}
 Each point is one fixed continuation policy from the same state at cycle 2.
 Its mapping is fixed, but its realized doses depend on the cycle-2 outcome.
-The two DLT probabilities are illustrative. Assume all administered actions
-in the three plans pass the next-DLT limit, with recovery before retreatment.
+A fixed logistic example that produces these probabilities uses
+$x(L),x(M),x(H)=(0,1,2)$, $\hat\beta=0.5$, $\hat\eta=0$,
+$\hat\alpha=\operatorname{logit}(0.10)-0.5$, and
+$\hat\gamma=\operatorname{logit}(0.12)-\hat\alpha$. All administered
+actions in the three plans pass the 20% next-DLT limit, with recovery
+before retreatment.
 With zero prior DLTs at cycle 2 and one cycle left after it, the no-DLT
 branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 8. The plot compares only these three plans from
 the 18 on the previous slide.
@@ -314,7 +333,7 @@ the 18 on the previous slide.
 
 Same example. 
 
-**1. Set terminal values after cycle 3.** Future dose is zero. Terminal risk is $1$ if the patient has reached two DLTs and $0$ otherwise.
+**1. Terminal values after cycle 3.** Future dose 0. Terminal risk is $1$ if the patient reached 2 DLTs and $0$ otherwise.
 
 **2. Compute the two cycle-3 frontiers.** Use the terminal risks from step 1 to score each allowed cycle-3 action.
 
@@ -334,21 +353,14 @@ Same example.
 
 > $F_M(h_2)$ is the set of nondominated $(G,V)$ pairs at the cycle-2 state $h_2$. Here $F_M(h_2)=\{(0,47),(0.012,48)\}$. 
 
-::: {.notes}
-All illustrated doses pass the next-DLT limit. Cycle 4 is the terminal state
-after the cycle-3 assessment. The cycle-3 frontier on the no-DLT branch
-also considers M, L and STOP, each with zero risk and lower value than H.
-For the other cycle-2 actions, repeat the same calculation using their own
-successor states and DLT probabilities. Slide 8 traces where the inherited budget comes from. Slide 9 applies it
-to the M-specific frontier.
-:::
+
 
 
 ## Branch budget allocation and inheritance {.methods .budget-teaching}
 
-- For a selected policy $\pi^*$, let $\pi_y^*$ be its continuation after outcome $Y_j=y$. 
+- For outcome $y$, the child risk $G_y^*=G(T(h_j,d^*,y),\pi_y^*)$ is conditional on the **successor state**. 
 
-  Course risk $G_y^*=G(T(h_j,d^*,y),\pi_y^*)$ is the chance of reaching $m$ DLTs **from $h_j$**, backward recursion.
+  The parent risk averages the two child risks.
 
 >$$
 >b_{j+1}^{(y)}=G_y^*,\qquad
@@ -360,20 +372,20 @@ to the M-specific frontier.
 
 ```{r}
 #| label: illustrative-budget-path
-#| fig-width: 8
-#| fig-height: 3.2
+#| fig-width: 7
+#| fig-height: 2.6
 #| fig-align: center
 segments <- data.frame(
   from = c(1, 1, 2, 2), to = c(2, 2, 3, 3),
-  entry = c(.05, .05, .012, .012), child = c(.012, .15, 0, .12),
+  entry = c(.05, .05, .012, .012), child = c(.012, .12, 0, .12),
   outcome = factor(c("No DLT", "DLT", "No DLT", "DLT"),
                    levels = c("No DLT", "DLT")),
   realized = c(TRUE, FALSE, FALSE, TRUE)
 )
 nodes <- data.frame(
-  cycle = c(1, 2, 2, 3, 3), budget = c(.05, .012, .15, 0, .12),
-  label = c("5%", "1.2%", "15%", "0%", "12%"),
-  label_y = c(.062, .026, .164, .014, .134)
+  cycle = c(1, 2, 2, 3, 3), budget = c(.05, .012, .12, 0, .12),
+  label = c("5%", "1.2%", "12%", "0%", "12%"),
+  label_y = c(.062, .026, .134, .014, .134)
 )
 ggplot() +
   geom_segment(data = segments, aes(from, entry, xend = to, yend = child,
@@ -391,20 +403,22 @@ ggplot() +
 ```
 
 ::: {.small}
-The solid path follows $Y_1=0$, then $Y_2=1$.
+**Reading the graph.** Points show budgets at cycle entry. Green indicates no DLT and gold indicates a DLT. Solid lines follow the observed path. Dashed lines show the other outcomes.
+
+**From 5% to 1.2% to 12%.** No DLT in cycle 1 carries 1.2% into cycle 2. A DLT in cycle 2 carries 12% into cycle 3, the modeled chance of a second DLT at L. Without a cycle-2 DLT, the final-cycle budget would be 0% because two DLTs would still be needed. The 12% branch occurs only 10% of the time, so its weighted contribution is 1.2%.
 :::
 :::
 
 ::: {.method-panel}
 [Cycle 1. Origin of the cycle-2 budget]{.panel-heading}
 
-At M, $p_1=10\%$. The no-DLT child uses the 1.2% risk of $(M,H,L)$ from slide 7. The DLT child gives L with a 15% chance of the second DLT, then stops.
+M at cycle 1 with $p_1=10\%$. The no-DLT child uses the 1.2% risk of $(M,H,L)$. The DLT child gives L, with 12% risk of a second DLT, then stops.
 
 $$
-0.90(1.2\%)+0.10(15\%)=2.58\%\le 5\%.
+0.90(1.2\%)+0.10(12\%)=2.28\%\le 5\%.
 $$
 
-*Observe $Y_1=0$ and carry forward $b_2=1.2\%$*.
+**Observe $Y_1=0$ and carry forward $b_2=1.2\%$**.
 
 [Cycle 2. Risk for each cycle-3 branch]{.panel-heading}
 
@@ -414,7 +428,7 @@ $$
 0.90(0\%)+0.10(12\%)=1.2\%=b_2.
 $$
 
-Observe $Y_2=1$ and carry forward **$b_3=12\%$**.
+
 :::
 ::::
 
@@ -423,7 +437,9 @@ The tree shows a feasible illustrative policy. Other first actions need their ow
 optimization. Before observing each outcome, calculate both budgets from the selected
 policy's child continuations, leaving unused capacity unallocated. After observation,
 set $b_{j+1}=b_{j+1}^{(Y_j)}$ and update the state. At termination, the budget covers
-the threshold indicator. Under the working law, iterating the weighted budget inequality gives $P_{\hat\theta}^{\pi}(N_K\ge m)\le E_{\hat\theta}^{\pi}[b_{K+1}]\le b_1$.
+the threshold indicator. Under the fixed working law, iterating the weighted budget inequality gives $P_{\hat\theta}^{\pi}(N_K\ge m)\le E_{\hat\theta}^{\pi}[b_{K+1}]\le b_1$.
+With model updates, the inherited budget can become infeasible. The fixed-law
+argument does not establish course-wide control for a refitting design.
 :::
 
 
@@ -448,7 +464,7 @@ $$
 
 The branch budgets lie in $[0,1]$, admit feasible child policies, and satisfy $(1-p_j)b^{(0)}+p_jb^{(1)}\le b_j$.
 
-[Cycle 2 with inherited budget $b_2=1.2\%$ and first dose M]{.panel-heading}
+- [Cycle 2 with inherited budget $b_2=1.2\%$ and first dose M]{.panel-heading}
 
 | Continuation after M | Course risk $G$ | Expected delivery $V$ |
 |:--|--:|--:|
@@ -475,52 +491,75 @@ Correct-specification simulation
 30 patients treated under the fixed logistic working model
 :::
 
-## Simulation design and parameters
+## Paired simulation design and parameters
 
 | Input | Setting |
 |:--|:--|
-| Enrollment | 30 patients, 10 cohorts of 3 |
-| Dose levels | L, M, H at 10, 20, 30 mg. $x(d)=0,1,2$. |
-| Treatment | At most 4 cycles. Stop at DLT 2. |
-| Safety | $\tau=20\%$ per cycle. $b_1=5\%$ per patient. |
-| Working model | $\hat\theta=(-3.50,1.00,1.00,0.10)$. Both decays $=0.5$. |
+| Enrollment | 30 simulated patients per run, in cohorts of 3 |
+| Treatment | Four cycles at most. Discontinue at the second DLT. |
+| Dose and scaling | L, M, H = 10, 20, 30 mg. $x(d)=0,1,2$. |
+| Next-DLT limit | $\tau=20\%$ in both runs |
+| Enrollment budget | $b_1=\epsilon=5\%$ or $1.5\%$ |
+| Fixed logistic model | $\hat\theta=(-4.20,1.00,0.55,0.57)$, $\lambda_Y=0.50$, $\lambda_D=0.75$ |
+
+
+<div style="height: 0.5em;"></div>
+
 
 ::: {.callout-line}
-Allocation and outcome generation use the same fixed logistic law in this benchmark. Q is recalculated at each decision using the patient's updated state and inherited budget.
+The stronger dose carryover term makes the predicted risks separate across cycles. 
+:::
+
+::: {.small}
+The runs share a random draw for each patient and cycle. A DLT occurs when that draw falls below the dose toxicity probability.
 :::
 
 ```{r}
-#| label: run-benchmark
+#| label: paired-benchmark
 #| include: false
 config <- q_config(
   K = 4L, m = 2L, amount = c(L = 10, M = 20, H = 30),
   x = c(L = 0, M = 1, H = 2),
-  theta = c(alpha = -3.50, beta = 1, gamma = 1, eta = 0.10),
-  epsilon = 0.05, tau = 0.20, lambda_y = 0.5, lambda_d = 0.5
+  theta = c(alpha = -4.20, beta = 1, gamma = 0.55, eta = 0.57),
+  epsilon = 0.05, tau = 0.20, lambda_y = 0.5, lambda_d = 0.75
 )
+enrollment_budgets <- c("5% enrollment budget" = 0.05, "1.5% enrollment budget" = 0.015)
+run_names <- names(enrollment_budgets)
+n_patients <- 30L
 set.seed(20261201)
+dlt_draws <- matrix(runif(n_patients * config$K), nrow = n_patients)
 solve <- make_frontier_solver(config)
-trial <- simulate_q_trial(config, solve, n_patients = 30L,
-                          cohort_size = 3L, opening_n = 3L)
 check_q_design(config)
-check_q_trial(trial, config, 30L, 3L)
-```
 
+trials <- lapply(enrollment_budgets, function(budget) {
+  design <- config
+  design$epsilon <- budget
+  result <- simulate_q_trial(design, solve, n_patients = n_patients,
+                             cohort_size = 3L, opening_n = 3L,
+                             dlt_uniforms = dlt_draws)
+  check_q_trial(result, design, n_patients, 3L)
+  observed <- result$cycles
+  draws <- dlt_draws[cbind(observed$patient_id, observed$cycle)]
+  stopifnot(all(observed$dlt == (draws < observed$p_next_dlt)))
+  result
+})
 
-```{r}
-#| label: experiment-results
-#| include: false
-patients <- trial$patients
-cycles <- trial$cycles
-decisions <- trial$decisions
-cohorts <- trial$cohorts
-baseline <- allocate_dose(initial_state(), config$epsilon, config, solve)
-baseline_m <- subset(baseline$q, action == "M")
-baseline_h <- subset(baseline$q, action == "H")
-dlt_any <- sum(patients$first_dlt_event)
-dlt_two <- sum(patients$threshold_event)
-completed <- sum(patients$final_status == "completed")
-early <- nrow(patients) - dlt_two - completed
+combine_runs <- function(extract) {
+  combined <- do.call(rbind, lapply(run_names, function(run) {
+    transform(extract(trials[[run]]), run = run)
+  }))
+  transform(combined, run = factor(run, levels = run_names))
+}
+cycles <- combine_runs(function(trial) trial$cycles)
+patients <- combine_runs(function(trial) trial$patients)
+summary <- do.call(rbind, lapply(trials, function(trial) {
+  patient <- trial$patients
+  c(cycles = nrow(trial$cycles), any_dlt = sum(patient$first_dlt_event),
+    second_dlt = sum(patient$threshold_event),
+    completed = sum(patient$final_status == "completed"),
+    mean_mg = mean(patient$total_mg), mean_risk = mean(patient$root_course_risk))
+}))
+budget_percent <- scales::label_percent(accuracy = 0.01)
 ```
 
 ## Predicted DLT risk by dose and history
@@ -545,6 +584,7 @@ reference$p <- vapply(seq_len(nrow(reference)), function(i) {
 }, numeric(1))
 reference$history <- factor(reference$recent_dlt, levels = 0:1,
                             labels = c("No prior DLT", "DLT in previous cycle"))
+reference$dose <- factor(reference$dose, levels = config$doses)
 dodge <- position_dodge(width = .8)
 ggplot(reference, aes(cycle, p, fill = dose)) +
   geom_hline(yintercept = config$tau, colour = warm, linetype = "dashed") +
@@ -556,144 +596,182 @@ ggplot(reference, aes(cycle, p, fill = dose)) +
   labs(x = "Treatment cycle", y = "Chance of a new DLT")
 ```
 
-- **Reference history:** M in every previous cycle. Dashed line shows the 20% limit.
+Prior doses are all M in this reference. The dashed line is the 20% next-DLT limit. 
 
-## Starting-dose selection and observed treatment paths
-
-- **Baseline Q with all doses open:** M `r sprintf("%.1f", baseline_m$q_mg)` mg · H `r sprintf("%.1f", baseline_h$q_mg)` mg.
-- **Observed starts:** `r sum(cohorts$starting_action=="L")` cohort at L · `r sum(cohorts$starting_action=="M")` at M. H was given in later cycles.
+## Observed treatment paths under two enrollment budgets
 
 ```{r}
 #| label: trial-paths
-#| fig-width: 11.5
-#| fig-height: 2.9
-#| out-width: "88%"
+#| fig-width: 12
+#| fig-height: 4.15
 #| fig-align: center
 ggplot(cycles, aes(patient_id, cycle)) +
   geom_tile(aes(fill = dose), width = .91, height = .83) +
   geom_point(data = subset(cycles, dlt == 1L), shape = 4, colour = "#11151b",
-             size = 2.6, stroke = 1.2) +
+             size = 2.2, stroke = 1.0) +
   geom_vline(xintercept = seq(3.5, 27.5, 3), linewidth = .3, colour = "#495569") +
-  scale_x_continuous(breaks = seq_len(nrow(patients))) +
+  facet_wrap(~run, ncol = 1) +
+  scale_x_continuous(breaks = seq_len(n_patients)) +
   scale_y_reverse(breaks = seq_len(config$K)) +
-  scale_fill_manual(values = dose_colors, breaks = config$doses, name = "Delivered") +
+  scale_fill_manual(values = dose_colors, breaks = config$doses, name = "Dose") +
   labs(x = "Patient ID, grouped in cohorts of three", y = "Cycle") +
   theme(panel.grid = element_blank(), axis.text.x = element_text(size = 10))
 ```
 
 ::: {.small}
-Cross = new DLT. `r dlt_any` had a DLT · `r dlt_two` reached DLT 2 · `r early` stopped below threshold · `r completed` completed.
+- Crosses mark DLTs. Blank cells indicate no administered dose.
+
+- The 5% and 1.5% runs delivered `r paste(summary[, "cycles"], collapse = " and ")` cycles, with `r paste(summary[, "completed"], collapse = " and ")` completions and `r paste(summary[, "second_dlt"], collapse = " and ")` second DLTs, respectively. Mean modeled course risk at enrollment was `r paste(budget_percent(summary[, "mean_risk"]), collapse = " and ")`.
 :::
 
-## Patient-level risk-budget trajectory
+## Patient 22’s inherited budgets across the paired runs
 
 ```{r}
 #| label: trace-data
 #| include: false
-trace_id <- c(
-  patients$patient_id[patients$cycles_delivered == config$K & patients$threshold_event == 1L],
-  patients$patient_id[patients$cycles_delivered == config$K & patients$first_dlt_event == 1L],
-  patients$patient_id[patients$cycles_delivered == config$K], patients$patient_id
-)[1L]
-trace <- subset(cycles, patient_id == trace_id)
-branches <- rbind(transform(trace, outcome = "No DLT", next_budget = b_no_dlt),
-                  transform(trace, outcome = "DLT", next_budget = b_dlt))
-realized <- data.frame(step = c(trace$cycle, tail(trace$cycle, 1L) + 1L),
-                       budget = c(trace$budget_before, tail(trace$budget_after, 1L)))
+trace_id <- 22L
+paths <- subset(cycles, patient_id == trace_id)
+trace_patients <- subset(patients, patient_id == trace_id)
+trace_labels <- paste(as.character(trace_patients$run), trace_patients$doses_delivered, sep = " / ")
+paths$panel <- factor(paths$run, levels = run_names, labels = trace_labels)
+branches <- rbind(transform(paths, outcome = "No DLT", next_budget = b_no_dlt),
+                  transform(paths, outcome = "DLT", next_budget = b_dlt))
+realized <- rbind(
+  transform(subset(paths, cycle == 1L), step = 1L, budget = budget_before),
+  transform(paths, step = cycle + 1L, budget = budget_after)
+)
 ```
-
-**Patient `r trace_id`** · `r paste(trace$dose, collapse = " to ")` · First DLT in cycle `r ifelse(any(trace$dlt == 1), min(trace$cycle[trace$dlt == 1]), "none")`
 
 ```{r}
 #| label: observed-budget
-#| fig-width: 10.7
+#| fig-width: 11.4
 #| fig-height: 3.7
-#| out-width: "87%"
 #| fig-align: center
 ggplot(branches) +
   geom_segment(aes(x = cycle, xend = cycle + 1L, y = budget_before,
                    yend = next_budget, colour = outcome),
-               linetype = "dashed", linewidth = .85) +
-  geom_point(aes(cycle + 1L, next_budget, colour = outcome), size = 2.9) +
+               linetype = "dashed", linewidth = .8) +
+  geom_point(aes(cycle + 1L, next_budget, colour = outcome), size = 2.5) +
   geom_line(data = realized, aes(step, budget), colour = ink, linewidth = .85) +
   geom_point(data = realized, aes(step, budget), shape = 21, fill = bg,
              colour = ink, size = 3.2) +
-  scale_color_manual(values = c("No DLT" = dose_colors["L"][[1L]], DLT = warm),
+  geom_text(data = subset(realized, run == run_names[2L] & step == 3L),
+            aes(step, .004), label = "STOP", colour = ink, size = 4.5) +
+  scale_color_manual(values = c("No DLT" = dose_colors[["L"]], DLT = warm),
                      breaks = c("No DLT", "DLT"), name = "Planned branch") +
-  scale_x_continuous(breaks = realized$step, labels = c(trace$cycle, "Exit")) +
-  scale_y_continuous(trans = scales::pseudo_log_trans(sigma = .015),
+  facet_wrap(~panel, nrow = 1) +
+  scale_x_continuous(breaks = seq_len(config$K + 1L), labels = c(seq_len(config$K), "Exit")) +
+  scale_y_continuous(trans = scales::pseudo_log_trans(sigma = .01),
                      breaks = c(0, .01, .05, .10, .20, .50, 1),
                      labels = scales::label_percent()) +
   labs(x = "Cycle entry or exit", y = "Probability budget")
 ```
 
 ::: {.small}
-Solid path shows inherited budgets. From 5%, the first two no-DLT observations
-give $b_2=0.7130\%$ and $b_3=0.8888\%$ (derivation on slides 8–9).
-The axis expands near zero.
+- At 5%, patient 22 has a DLT at M in cycle 2 and inherits 14.66%. The permitted reduction to L has 9.75% next-DLT risk.
+
+- At 1.5%, the DLT is at H in cycle 2. The required reduction to M has 25.30% next-DLT risk, above the 20% limit. The patient stops before receiving a cycle-3 dose.
 :::
 
-## Patient-level frontiers and Q-values by cycle
+## Patient 22’s selected Q-values by cycle
 
 ```{r}
-#| label: patient-frontiers
-#| fig-width: 11.3
-#| fig-height: 4.3
-#| out-width: "90%"
+#| label: paired-selected-q
+#| fig-width: 11.5
+#| fig-height: 3.7
 #| fig-align: center
-start_text <- cohorts$eligible_starts[match(trace$cohort[1L], cohorts$cohort)]
-start_set <- strsplit(start_text, ", ", fixed = TRUE)[[1L]]
-h <- initial_state()
-points <- winners <- budgets <- value_q <- vector("list", nrow(trace))
+paired_q <- combine_runs(function(trial) {
+  subset(trial$decisions, patient_id == trace_id & selected)
+})
+paired_q$cycle_label <- factor(paste("Cycle", paired_q$cycle), levels = paste("Cycle", 1:4))
+paired_q$label <- sprintf("%s\n%.1f mg", paired_q$action, paired_q$q_mg)
 
-for (i in seq_len(nrow(trace))) {
-  row <- trace[i, ]
-  allocation <- allocate_dose(h, row$budget_before, config, solve, start_set)
-  selected <- allocation$policy
-  stopifnot(selected$action == row$dose, selected$value == row$q_mg,
-            selected$risk == row$selected_risk)
-
-  by_action <- do.call(rbind, lapply(allocation$frontier$by_action, frontier_table))
-  on_frontier <- frontier_table(allocation$frontier$frontier)
-  is_global <- vapply(seq_len(nrow(by_action)), function(k) {
-    any(on_frontier$action == by_action$action[k] &
-          on_frontier$risk == by_action$risk[k] &
-          on_frontier$value_mg == by_action$value_mg[k])
-  }, logical(1))
-  panel <- sprintf("Cycle %d | %s, Q %.1f mg", row$cycle, row$dose, row$q_mg)
-  points[[i]] <- transform(by_action, panel = panel, global = is_global)
-  winners[[i]] <- transform(frontier_table(list(selected)), panel = panel)
-  budgets[[i]] <- data.frame(panel = panel, budget = row$budget_before)
-  feasible <- subset(allocation$q, is.finite(q_mg))$action
-  best_actions <- lapply(feasible, function(action) {
-    best_feasible_policy(allocation$frontier$by_action[[action]], row$budget_before)
-  })
-  value_q[[i]] <- transform(frontier_table(best_actions), panel = panel)
-  h <- transition_state(h, row$dose, row$dlt, config)
-}
-
-ggplot(do.call(rbind, points), aes(risk, value_mg, colour = action)) +
-  geom_vline(data = do.call(rbind, budgets), aes(xintercept = budget),
-             colour = warm, linetype = "dashed") +
-  geom_point(shape = 1, alpha = .65, size = 2.2) +
-  geom_point(data = function(x) subset(x, global), size = 2.2) +
-  geom_point(data = do.call(rbind, value_q), shape = 18, size = 3.6) +
-  geom_point(data = do.call(rbind, winners), colour = warm, shape = 1,
-             size = 5.4, stroke = 1.2) +
-  facet_wrap(~panel, nrow = 2) +
-  scale_x_continuous(labels = scales::label_percent()) +
-  scale_y_continuous(expand = expansion(add = c(4, 9))) +
-  scale_colour_manual(values = dose_colors, breaks = names(dose_colors), name = "First action") +
-  labs(x = "Course risk, G", y = "Remaining dose (mg)")
+ggplot(paired_q, aes(run, q_mg, colour = run)) +
+  geom_point(size = 3.6) +
+  geom_text(aes(label = label), vjust = -0.6, size = 4.0, show.legend = FALSE) +
+  geom_text(data = data.frame(cycle_label = "Cycle 4", run = run_names[2L]),
+            aes(x = run, y = 8), label = "No decision", colour = "#a5adbb",
+            size = 4.2, inherit.aes = FALSE) +
+  facet_wrap(~cycle_label, nrow = 1) +
+  scale_x_discrete(labels = c("5%", "1.5%")) +
+  scale_y_continuous(limits = c(-2, 108), breaks = seq(0, 100, 20)) +
+  scale_colour_manual(values = setNames(c("#8ce4cf", warm), run_names), guide = "none") +
+  labs(x = "Enrollment budget", y = "Selected Q (mg)") +
+  theme(panel.grid.major.x = element_blank())
 ```
 
 ::: {.small}
-Dashed = budget · Filled = global frontier · Diamond = best feasible Q for that action · Ring = chosen plan
+Q is expected remaining delivery at the observed history in each run. At cycle 3, the 5% run gives L. The 1.5% run selects STOP with Q = 0 mg because no dose passes the safety rules. There is no cycle-4 decision in that run.
 :::
 
-::: {.notes}
-Each panel uses the exact pre-dose state reconstructed from the patient's
-recorded history and the inherited budget from the cycle log. Hollow points
-are on an action-specific frontier. The values in the headings are the
-maximized Q-values at the patient's successive visits.
+## Patient 22’s risk–value frontiers under both budgets
+
+```{r}
+#| label: replay-paired
+#| include: false
+frontier_entries <- lapply(run_names, function(run) {
+  trial <- trials[[run]]
+  observed <- subset(trial$cycles, patient_id == trace_id)
+  decisions <- subset(trial$decisions, patient_id == trace_id & selected)
+  start_text <- trial$cohorts$eligible_starts[match(observed$cohort[1L], trial$cohorts$cohort)]
+  eligible <- strsplit(start_text, ", ", fixed = TRUE)[[1L]]
+  h <- initial_state()
+
+  entries <- vector("list", nrow(decisions))
+  for (i in seq_len(nrow(decisions))) {
+    row <- decisions[i, ]
+    allocation <- allocate_dose(h, row$budget, config, solve, eligible)
+    policy <- allocation$policy
+    stopifnot(policy$action == row$action, policy$value == row$q_mg)
+    entries[[i]] <- list(run = run, cycle = paste("Cycle", row$cycle), budget = row$budget,
+                  allocation = allocation)
+    if (policy$action != "STOP") {
+      h <- transition_state(h, observed$dose[i], observed$dlt[i], config)
+    }
+  }
+  entries
+})
+frontier_entries <- unlist(frontier_entries, recursive = FALSE)
+
+collect_panels <- function(extract) {
+  panels <- do.call(rbind, lapply(frontier_entries, function(entry) {
+    transform(extract(entry), run = entry$run, cycle = entry$cycle)
+  }))
+  transform(panels, run = factor(run, levels = run_names))
+}
+```
+
+```{r}
+#| label: patient-frontiers
+#| fig-width: 12.4
+#| fig-height: 4.6
+#| fig-align: center
+points <- collect_panels(function(entry) {
+  by_action <- entry$allocation$frontier$by_action
+  do.call(rbind, lapply(by_action, frontier_table))
+})
+global <- collect_panels(function(entry) frontier_table(entry$allocation$frontier$frontier))
+winners <- collect_panels(function(entry) frontier_table(list(entry$allocation$policy)))
+budgets <- collect_panels(function(entry) data.frame(budget = entry$budget))
+cycle4 <- subset(points, cycle == "Cycle 4")
+no_visit <- data.frame(run = factor(run_names[2L], levels = run_names), cycle = "Cycle 4",
+                       risk = mean(range(cycle4$risk)), value_mg = mean(range(cycle4$value_mg)))
+
+ggplot(points, aes(risk, value_mg, colour = action)) +
+  geom_vline(data = budgets, aes(xintercept = budget), colour = warm, linetype = "dashed") +
+  geom_point(shape = 1, alpha = .65, size = 1.7) +
+  geom_point(data = global, size = 1.7) +
+  geom_point(data = winners, colour = warm, shape = 1, size = 3.9, stroke = 1) +
+  geom_text(data = no_visit, aes(risk, value_mg), label = "No decision",
+            colour = "#a5adbb", size = 4.1, inherit.aes = FALSE) +
+  facet_grid(run ~ cycle, scales = "free") +
+  scale_x_continuous(labels = scales::label_percent(), n.breaks = 4) +
+  scale_y_continuous(expand = expansion(add = c(3, 5))) +
+  scale_colour_manual(values = dose_colors, breaks = names(dose_colors), name = "Current action") +
+  labs(x = "Modeled course risk", y = "Expected remaining dose (mg)") +
+  theme(strip.text.y = element_text(angle = 0, size = 10), axis.text.x = element_text(size = 10))
+```
+
+::: {.small}
+The dashed line marks the budget and the ring marks the selected policy. At enrollment, 1.5% excludes the H continuation chosen in the 5% run. Lower-risk H continuations remain feasible but yield lower Q than M. In cycle 3 of the 1.5% run, M exceeds the next-DLT limit, so only STOP appears. There is no cycle-4 decision in that run.
 :::

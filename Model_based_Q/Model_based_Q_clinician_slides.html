@@ -124,6 +124,19 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  .reveal .slides section.policy-example,
+  .reveal .slides section.budget-teaching,
+  .reveal .slides section.q-teaching { padding-top: 42px !important; font-size: 22px; }
+  .reveal .slides section.policy-example h2,
+  .reveal .slides section.budget-teaching h2,
+  .reveal .slides section.q-teaching h2 { margin-bottom: .48em !important; }
+  .reveal .slides section.policy-example table { margin: .35em auto; }
+  .reveal .slides section.policy-example table :is(td, th) { padding: .23em .42em; }
+  .reveal .slides section.budget-teaching blockquote,
+  .reveal .slides section.q-teaching blockquote { margin: .45em 0; }
+  .reveal .slides section.budget-teaching .budget-teaching-grid { margin-top: .4em; }
+  </style>
 </head>
 <body class="quarto-dark">
   <div class="reveal">
@@ -134,7 +147,7 @@
 <h2>Objective and whole-course safety</h2>
 <p>The allocation policy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> <strong>maximizes expected drug delivered</strong> over the remaining treatment cycles.</p>
 <ul>
-<li>Each dose decision uses the all-patient’s observed history.</li>
+<li>Each dose decision uses the patient’s recorded treatment and DLT history.</li>
 </ul>
 <div style="height: 1em;">
 
@@ -178,15 +191,15 @@ P_{\hat\theta}^{\pi}(N_K\ge m)\le\epsilon=0.05.
           display:block!important;
       }</style></aside>
 </section>
-<section id="bayesian-logistic-model-for-recurrent-dlts" class="slide level2 methods">
-<h2>Bayesian logistic model for recurrent DLTs</h2>
+<section id="logistic-working-model-for-recurrent-dlts" class="slide level2 methods">
+<h2>Logistic working model for recurrent DLTs</h2>
 <blockquote>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>P</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mover><mi>α</mi><mo accent="true">̂</mo></mover><mo>+</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mover><mi>γ</mi><mo accent="true">̂</mo></mover><msub><mi>R</mi><mi>j</mi></msub><mo>+</mo><mover><mi>η</mi><mo accent="true">̂</mo></mover><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 p_{\hat\theta}(h_j,d)=P_{\hat\theta}(Y_j=1\mid h_j,d)
 =\operatorname{logit}^{-1}\!\left\{\hat\alpha+\hat\beta x(d)+\hat\gamma R_j+\hat\eta C_j\right\}.
 </annotation></semantics></math></p>
 </blockquote>
-<div style="height: 1em;">
+<div style="height: 0.5em;">
 
 </div>
 <div class="method-grid">
@@ -216,11 +229,11 @@ T(h_j,d,y)=(j+1,r+y,d,y,R_{j+1},C_{j+1}).
 <p>The update uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>Y</mi></msub><msub><mi>R</mi><mi>j</mi></msub><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">R_{j+1}=\lambda_YR_j+y</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>D</mi></msub><msub><mi>C</mi><mi>j</mi></msub><mo>+</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{j+1}=\lambda_DC_j+x(d)</annotation></semantics></math>.</p>
 </div>
 </div>
-<div style="height: 1em;">
+<div style="height: 0.5em;">
 
 </div>
 <div class="callout-line">
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math> updates as new data becomes available. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(d)</annotation></semantics></math> is the scaled current dose.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math> is the parameter vector used for prediction. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(d)</annotation></semantics></math> is the scaled current dose. The worked example and simulation hold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math> fixed.</p>
 </div>
 </section>
 <section id="conditional-value-and-risk-budgets" class="slide level2 methods">
@@ -321,7 +334,7 @@ W(h,b_j)=\max_{\pi:\,G(h,\pi)\le b_j}V(h,\pi).
 </div>
 <ul>
 <li><p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">r\ge m</annotation></semantics></math>, discontinue.</p></li>
-<li><p>Below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, <strong>permanent STOP</strong> remains available with zero future dose or zero additional count risk.</p></li>
+<li><p>Below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, <strong>permanent STOP</strong> remains available with zero future dose and zero additional count risk under the working stopping convention.</p></li>
 </ul>
 </div>
 <div class="method-panel">
@@ -341,24 +354,21 @@ W(h,b_j)=\max_{\pi:\,G(h,\pi)\le b_j}V(h,\pi).
 </div>
 <p><span class="panel-heading">Cohort opening rule</span></p>
 <ul>
-<li>Cohort 1 starts at L. Later cohorts may open one higher start after <strong>three evaluable first-cycle outcomes</strong> at the immediately lower starting dose. Use Q to choose among open levels.</li>
+<li>Cohort 1 starts at L if feasible. Later cohorts may open one higher start after <strong>three evaluable first-cycle outcomes</strong> at the immediately lower starting dose. Use Q to choose among open levels.</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="adaptive-policy-from-cycle-2" class="slide level2 methods">
+<section id="adaptive-policy-from-cycle-2" class="slide level2 methods policy-example">
 <h2>Adaptive policy from cycle 2</h2>
 <ul>
 <li><strong>Plan</strong> means a deterministic continuation policy. A policy from enrollment covers every reachable history.</li>
 </ul>
 <p><em>Example</em>: Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K=3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>. Cycle 1 was M with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math> at cycle 2. A plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><annotation encoding="application/x-tex">\pi_{h_2}</annotation></semantics></math>:</p>
 <blockquote>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="1.0em"></mspace><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mi>S</mi><mo>=</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="1.0em"></mspace><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mi>S</mi><mo>=</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \pi_{h_2}=(d_2,d_3^{(0)},d_3^{(1)})\quad\text{or}\quad\pi_{h_2}=S=\mathrm{STOP}.
-</annotation></semantics></math>
-<div style="height: 0.6em;">
-
-</div>
+</annotation></semantics></math></p>
 </blockquote>
 <p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">d_3^{(y)}</annotation></semantics></math> is the cycle-3 action if the cycle-2 outcome is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y_2=y</annotation></semantics></math>.</p>
 <table class="caption-top">
@@ -406,6 +416,7 @@ W(h,b_j)=\max_{\pi:\,G(h,\pi)\le b_j}V(h,\pi).
 <p>For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math> gives M now, then H if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_2=0</annotation></semantics></math> or L if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math>.</p>
 <ul>
 <li>There are <strong>18 policies</strong> before applying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">p_{\hat\theta}(h,d)\le\tau</annotation></semantics></math> and the inherited risk budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_2</annotation></semantics></math>.</li>
+<li><strong>Working example:</strong> Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math> fixed through slides 5–9. In a learning trial, keep updating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math>.</li>
 </ul>
 <aside class="notes">
 <p>The table exhausts the deterministic choices for these two remaining cycles under the movement and stopping rules, assuming recovery when continuation is possible. STOP is available below the threshold. No probabilities or budget values are specified on this slide. The next slide assigns illustrative probabilities to compare three plans from the same starting state.</p>
@@ -424,7 +435,7 @@ W(h,b_j)=\max_{\pi:\,G(h,\pi)\le b_j}V(h,\pi).
 <section id="riskvalue-frontier-at-cycle-2" class="slide level2 methods">
 <h2>Risk–value frontier at cycle 2</h2>
 <ul>
-<li>Compare three policies that start with M in cycle 2, using the state on slide 5 and the inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math> from slide 8.</li>
+<li>Compare three policies that start with M in cycle 2, using the state on slide 5 and the inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math>.</li>
 </ul>
 <div class="method-grid cycle-two-example">
 <div class="method-panel">
@@ -455,7 +466,7 @@ V&amp;=20+0.90(30)+0.10(10)=48\ \mathrm{mg}.
 </div>
 </div>
 <aside class="notes">
-<p>Each point is one fixed continuation policy from the same state at cycle 2. Its mapping is fixed, but its realized doses depend on the cycle-2 outcome. The two DLT probabilities are illustrative. Assume all administered actions in the three plans pass the next-DLT limit, with recovery before retreatment. With zero prior DLTs at cycle 2 and one cycle left after it, the no-DLT branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 8. The plot compares only these three plans from the 18 on the previous slide.</p>
+<p>Each point is one fixed continuation policy from the same state at cycle 2. Its mapping is fixed, but its realized doses depend on the cycle-2 outcome. A fixed logistic example that produces these probabilities uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(L),x(M),x(H)=(0,1,2)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\hat\beta=0.5</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>η</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat\eta=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>α</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.10</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\hat\alpha=\operatorname{logit}(0.10)-0.5</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>γ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mover><mi>α</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\hat\gamma=\operatorname{logit}(0.12)-\hat\alpha</annotation></semantics></math>. All administered actions in the three plans pass the 20% next-DLT limit, with recovery before retreatment. With zero prior DLTs at cycle 2 and one cycle left after it, the no-DLT branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 8. The plot compares only these three plans from the 18 on the previous slide.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -471,7 +482,7 @@ V&amp;=20+0.90(30)+0.10(10)=48\ \mathrm{mg}.
 <section id="backward-recursion-from-cycle-3-to-cycle-2" class="slide level2 methods frontier-recursion">
 <h2>Backward recursion from cycle 3 to cycle 2</h2>
 <p>Same example.</p>
-<p><strong>1. Set terminal values after cycle 3.</strong> Future dose is zero. Terminal risk is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> if the patient has reached two DLTs and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> otherwise.</p>
+<p><strong>1. Terminal values after cycle 3.</strong> Future dose 0. Terminal risk is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> if the patient reached 2 DLTs and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> otherwise.</p>
 <p><strong>2. Compute the two cycle-3 frontiers.</strong> Use the terminal risks from step 1 to score each allowed cycle-3 action.</p>
 <table class="caption-top">
 <colgroup>
@@ -532,25 +543,12 @@ V&amp;=20+0.90(30)+0.10(10)=48\ \mathrm{mg}.
 <blockquote>
 <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_M(h_2)</annotation></semantics></math> is the set of nondominated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(G,V)</annotation></semantics></math> pairs at the cycle-2 state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0.012</mn><mo>,</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">F_M(h_2)=\{(0,47),(0.012,48)\}</annotation></semantics></math>.</p>
 </blockquote>
-<aside class="notes">
-<p>All illustrated doses pass the next-DLT limit. Cycle 4 is the terminal state after the cycle-3 assessment. The cycle-3 frontier on the no-DLT branch also considers M, L and STOP, each with zero risk and lower value than H. For the other cycle-2 actions, repeat the same calculation using their own successor states and DLT probabilities. Slide 8 traces where the inherited budget comes from. Slide 9 applies it to the M-specific frontier.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="branch-budget-allocation-and-inheritance" class="slide level2 methods budget-teaching">
 <h2>Branch budget allocation and inheritance</h2>
 <ul>
-<li><p>For a selected policy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\pi^*</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>π</mi><mi>y</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">\pi_y^*</annotation></semantics></math> be its continuation after outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>j</mi></msub><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y_j=y</annotation></semantics></math>.</p>
-<p>Course risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msup><mi>d</mi><mo>*</mo></msup><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msubsup><mi>π</mi><mi>y</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_y^*=G(T(h_j,d^*,y),\pi_y^*)</annotation></semantics></math> is the chance of reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> DLTs <strong>from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>j</mi></msub><annotation encoding="application/x-tex">h_j</annotation></semantics></math></strong>, backward recursion.</p></li>
+<li><p>For outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, the child risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msup><mi>d</mi><mo>*</mo></msup><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msubsup><mi>π</mi><mi>y</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_y^*=G(T(h_j,d^*,y),\pi_y^*)</annotation></semantics></math> is conditional on the <strong>successor state</strong>.</p>
+<p>The parent risk averages the two child risks.</p></li>
 </ul>
 <blockquote>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>G</mi><mi>y</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msubsup><mi>G</mi><mn>0</mn><mo>*</mo></msubsup><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><msubsup><mi>G</mi><mn>1</mn><mo>*</mo></msubsup><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msup><mi>π</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -564,32 +562,32 @@ b_{j+1}^{(y)}=G_y^*,\qquad
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/illustrative-budget-path-1.png" class="quarto-figure quarto-figure-center" width="768"></p>
+<p><img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/illustrative-budget-path-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="small">
-<p>The solid path follows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math>.</p>
+<p><strong>Reading the graph.</strong> Points show budgets at cycle entry. Green indicates no DLT and gold indicates a DLT. Solid lines follow the observed path. Dashed lines show the other outcomes.</p>
+<p><strong>From 5% to 1.2% to 12%.</strong> No DLT in cycle 1 carries 1.2% into cycle 2. A DLT in cycle 2 carries 12% into cycle 3, the modeled chance of a second DLT at L. Without a cycle-2 DLT, the final-cycle budget would be 0% because two DLTs would still be needed. The 12% branch occurs only 10% of the time, so its weighted contribution is 1.2%.</p>
 </div>
 </div>
 <div class="method-panel">
 <p><span class="panel-heading">Cycle 1. Origin of the cycle-2 budget</span></p>
-<p>At M, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_1=10\%</annotation></semantics></math>. The no-DLT child uses the 1.2% risk of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math> from slide 7. The DLT child gives L with a 15% chance of the second DLT, then stops.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>1.2</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2.58</mn><mi>%</mi><mo>≤</mo><mn>5</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
-0.90(1.2\%)+0.10(15\%)=2.58\%\le 5\%.
+<p>M at cycle 1 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_1=10\%</annotation></semantics></math>. The no-DLT child uses the 1.2% risk of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math>. The DLT child gives L, with 12% risk of a second DLT, then stops.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>1.2</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2.28</mn><mi>%</mi><mo>≤</mo><mn>5</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0.90(1.2\%)+0.10(12\%)=2.28\%\le 5\%.
 </annotation></semantics></math></p>
-<p><em>Observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math> and carry forward <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math></em>.</p>
+<p><strong>Observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math> and carry forward <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math></strong>.</p>
 <p><span class="panel-heading">Cycle 2. Risk for each cycle-3 branch</span></p>
 <p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_2=10\%</annotation></semantics></math>. With one cycle left, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mn>0</mn><mo>*</mo></msubsup><mo>=</mo><mn>0</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">G_0^*=0\%</annotation></semantics></math> because two DLTs are needed. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mn>1</mn><mo>*</mo></msubsup><mo>=</mo><mn>12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">G_1^*=12\%</annotation></semantics></math> is the chance of a second DLT at L.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.2</mn><mi>%</mi><mo>=</mo><msub><mi>b</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 0.90(0\%)+0.10(12\%)=1.2\%=b_2.
 </annotation></semantics></math></p>
-<p>Observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math> and carry forward <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>3</mn></msub><mo>=</mo><mn>12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_3=12\%</annotation></semantics></math></strong>.</p>
 </div>
 </div>
 <aside class="notes">
-<p>The tree shows a feasible illustrative policy. Other first actions need their own optimization. Before observing each outcome, calculate both budgets from the selected policy’s child continuations, leaving unused capacity unallocated. After observation, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msubsup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">b_{j+1}=b_{j+1}^{(Y_j)}</annotation></semantics></math> and update the state. At termination, the budget covers the threshold indicator. Under the working law, iterating the weighted budget inequality gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>K</mi></msub><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msubsup><mi>E</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_{\hat\theta}^{\pi}(N_K\ge m)\le E_{\hat\theta}^{\pi}[b_{K+1}]\le b_1</annotation></semantics></math>.</p>
+<p>The tree shows a feasible illustrative policy. Other first actions need their own optimization. Before observing each outcome, calculate both budgets from the selected policy’s child continuations, leaving unused capacity unallocated. After observation, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msubsup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">b_{j+1}=b_{j+1}^{(Y_j)}</annotation></semantics></math> and update the state. At termination, the budget covers the threshold indicator. Under the fixed working law, iterating the weighted budget inequality gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>K</mi></msub><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msubsup><mi>E</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_{\hat\theta}^{\pi}(N_K\ge m)\le E_{\hat\theta}^{\pi}[b_{K+1}]\le b_1</annotation></semantics></math>. With model updates, the inherited budget can become infeasible. The fixed-law argument does not establish course-wide control for a refitting design.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -622,7 +620,9 @@ Q(h_j,b_j,d)=\bar a(h_j,d)+
 \left\{(1-p_j)W(h^0,b^{(0)})+p_j W(h^1,b^{(1)})\right\}.
 </annotation></semantics></math></p>
 <p>The branch budgets lie in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>, admit feasible child policies, and satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">(1-p_j)b^{(0)}+p_jb^{(1)}\le b_j</annotation></semantics></math>.</p>
-<p><span class="panel-heading">Cycle 2 with inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math> and first dose M</span></p>
+<ul>
+<li><span class="panel-heading">Cycle 2 with inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math> and first dose M</span></li>
+</ul>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -668,8 +668,8 @@ Q(h_j,b_j,d)=\bar a(h_j,d)+
 <p>30 patients treated under the fixed logistic working model</p>
 </div>
 </section>
-<section id="simulation-design-and-parameters" class="slide level2">
-<h2>Simulation design and parameters</h2>
+<section id="paired-simulation-design-and-parameters" class="slide level2">
+<h2>Paired simulation design and parameters</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -684,75 +684,78 @@ Q(h_j,b_j,d)=\bar a(h_j,d)+
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Enrollment</td>
-<td style="text-align: left;">30 patients, 10 cohorts of 3</td>
+<td style="text-align: left;">30 simulated patients per run, in cohorts of 3</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Dose levels</td>
-<td style="text-align: left;">L, M, H at 10, 20, 30 mg. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x(d)=0,1,2</annotation></semantics></math>.</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">Treatment</td>
-<td style="text-align: left;">At most 4 cycles. Stop at DLT 2.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Safety</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\tau=20\%</annotation></semantics></math> per cycle. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_1=5\%</annotation></semantics></math> per patient.</td>
+<td style="text-align: left;">Four cycles at most. Discontinue at the second DLT.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Working model</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3.50</mn><mo>,</mo><mn>1.00</mn><mo>,</mo><mn>1.00</mn><mo>,</mo><mn>0.10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat\theta=(-3.50,1.00,1.00,0.10)</annotation></semantics></math>. Both decays <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">=0.5</annotation></semantics></math>.</td>
+<td style="text-align: left;">Dose and scaling</td>
+<td style="text-align: left;">L, M, H = 10, 20, 30 mg. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x(d)=0,1,2</annotation></semantics></math>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Next-DLT limit</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\tau=20\%</annotation></semantics></math> in both runs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Enrollment budget</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mi>ϵ</mi><mo>=</mo><mn>5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_1=\epsilon=5\%</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.5\%</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fixed logistic model</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>4.20</mn><mo>,</mo><mn>1.00</mn><mo>,</mo><mn>0.55</mn><mo>,</mo><mn>0.57</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat\theta=(-4.20,1.00,0.55,0.57)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>Y</mi></msub><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">\lambda_Y=0.50</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>D</mi></msub><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\lambda_D=0.75</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
+<div style="height: 0.5em;">
+
+</div>
 <div class="callout-line">
-<p>Allocation and outcome generation use the same fixed logistic law in this benchmark. Q is recalculated at each decision using the patient’s updated state and inherited budget.</p>
+<p>The stronger dose carryover term makes the predicted risks separate across cycles.</p>
+</div>
+<div class="small">
+<p>The runs share a random draw for each patient and cycle. A DLT occurs when that draw falls below the dose toxicity probability.</p>
 </div>
 </section>
 <section id="predicted-dlt-risk-by-dose-and-history" class="slide level2">
 <h2>Predicted DLT risk by dose and history</h2>
 
-<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/probabilities-by-cycle-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><ul>
-<li><strong>Reference history:</strong> M in every previous cycle. Dashed line shows the 20% limit.</li>
-</ul>
+<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/probabilities-by-cycle-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><p>Prior doses are all M in this reference. The dashed line is the 20% next-DLT limit.</p>
 </section>
-<section id="starting-dose-selection-and-observed-treatment-paths" class="slide level2">
-<h2>Starting-dose selection and observed treatment paths</h2>
+<section id="observed-treatment-paths-under-two-enrollment-budgets" class="slide level2">
+<h2>Observed treatment paths under two enrollment budgets</h2>
+
+<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/trial-paths-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1152"><div class="small">
 <ul>
-<li><strong>Baseline Q with all doses open:</strong> M 80.0 mg · H 77.5 mg.</li>
-<li><strong>Observed starts:</strong> 1 cohort at L · 9 at M. H was given in later cycles.</li>
+<li><p>Crosses mark DLTs. Blank cells indicate no administered dose.</p></li>
+<li><p>The 5% and 1.5% runs delivered 115 and 105 cycles, with 26 and 20 completions and 0 and 0 second DLTs, respectively. Mean modeled course risk at enrollment was 4.15% and 0.77%.</p></li>
 </ul>
-
-<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/trial-paths-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"><div class="small">
-<p>Cross = new DLT. 9 had a DLT · 1 reached DLT 2 · 3 stopped below threshold · 26 completed.</p>
 </div>
 </section>
-<section id="patient-level-risk-budget-trajectory" class="slide level2">
-<h2>Patient-level risk-budget trajectory</h2>
-<p><strong>Patient 23</strong> · M to H to M to L · First DLT in cycle 3</p>
+<section id="patient-22s-inherited-budgets-across-the-paired-runs" class="slide level2">
+<h2>Patient 22’s inherited budgets across the paired runs</h2>
 
-<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/observed-budget-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:87.0%"><div class="small">
-<p>Solid path shows inherited budgets. From 5%, the first two no-DLT observations give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>0.7130</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=0.7130\%</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>3</mn></msub><mo>=</mo><mn>0.8888</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_3=0.8888\%</annotation></semantics></math> (derivation on slides 8–9). The axis expands near zero.</p>
+<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/observed-budget-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1094"><div class="small">
+<ul>
+<li><p>At 5%, patient 22 has a DLT at M in cycle 2 and inherits 14.66%. The permitted reduction to L has 9.75% next-DLT risk.</p></li>
+<li><p>At 1.5%, the DLT is at H in cycle 2. The required reduction to M has 25.30% next-DLT risk, above the 20% limit. The patient stops before receiving a cycle-3 dose.</p></li>
+</ul>
 </div>
 </section>
-<section id="patient-level-frontiers-and-q-values-by-cycle" class="slide level2">
-<h2>Patient-level frontiers and Q-values by cycle</h2>
+<section id="patient-22s-selected-q-values-by-cycle" class="slide level2">
+<h2>Patient 22’s selected Q-values by cycle</h2>
 
-<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/patient-frontiers-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:90.0%"><div class="small">
-<p>Dashed = budget · Filled = global frontier · Diamond = best feasible Q for that action · Ring = chosen plan</p>
+<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/paired-selected-q-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1104"><div class="small">
+<p>Q is expected remaining delivery at the observed history in each run. At cycle 3, the 5% run gives L. The 1.5% run selects STOP with Q = 0 mg because no dose passes the safety rules. There is no cycle-4 decision in that run.</p>
 </div>
-<aside class="notes">
-<p>Each panel uses the exact pre-dose state reconstructed from the patient’s recorded history and the inherited budget from the cycle log. Hollow points are on an action-specific frontier. The values in the headings are the maximized Q-values at the patient’s successive visits.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+</section>
+<section id="patient-22s-riskvalue-frontiers-under-both-budgets" class="slide level2">
+<h2>Patient 22’s risk–value frontiers under both budgets</h2>
+
+<img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/patient-frontiers-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1190"><div class="small">
+<p>The dashed line marks the budget and the ring marks the selected policy. At enrollment, 1.5% excludes the H continuation chosen in the 5% run. Lower-risk H continuations remain feasible but yield lower Q than M. In cycle 3 of the 1.5% run, M exceeds the next-DLT limit, so only STOP appears. There is no cycle-4 decision in that run.</p>
+</div>
 
 </section>
     </div>

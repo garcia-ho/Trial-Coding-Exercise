@@ -15,11 +15,15 @@ decision_rows <- function(allocation, patient, round) {
         allocation$q, selected = allocation$q$action == policy$action)
 }
 
-administer_cycle <- function(patient, policy, config, round) {
+administer_cycle <- function(patient, policy, config, round, dlt_uniform = NULL) {
   h <- patient$h
   dose <- policy$action
   p <- next_dlt_probability(h, dose, config)
-  y <- rbinom(1L, size = 1L, prob = p)
+  y <- if (is.null(dlt_uniform)) {
+    rbinom(1L, size = 1L, prob = p)
+  } else {
+    as.integer(dlt_uniform < p)
+  }
   next_state <- transition_state(h, dose, y, config)
   b0 <- policy$after_no_dlt$risk
   b1 <- policy$after_dlt$risk
@@ -66,10 +70,16 @@ summarize_patient <- function(patient, cycles) {
 
 simulate_q_trial <- function(config, solve = make_frontier_solver(config),
                              n_patients = 30L, cohort_size = 3L,
-                             opening_n = cohort_size) {
+                             opening_n = cohort_size, dlt_uniforms = NULL) {
   counts <- c(n_patients, cohort_size, opening_n)
   stopifnot(length(counts) == 3L, all(is.finite(counts)), all(counts >= 1),
             all(counts == floor(counts)), n_patients %% cohort_size == 0)
+  if (!is.null(dlt_uniforms)) {
+    stopifnot(is.matrix(dlt_uniforms), is.numeric(dlt_uniforms),
+              all(dim(dlt_uniforms) == c(n_patients, config$K)),
+              all(is.finite(dlt_uniforms)),
+              all(dlt_uniforms >= 0 & dlt_uniforms < 1))
+  }
   patients <- list()
   cycles <- data.frame()
   decisions <- data.frame()
@@ -132,7 +142,10 @@ simulate_q_trial <- function(config, solve = make_frontier_solver(config),
         next
       }
 
-      observation <- administer_cycle(patient, policy, config, round)
+      # Index by patient and treatment cycle so skipped visits do not shift
+      # the random draws used in a paired simulation.
+      draw <- if (is.null(dlt_uniforms)) NULL else dlt_uniforms[id, patient$h$j]
+      observation <- administer_cycle(patient, policy, config, round, draw)
       cycles <- rbind(cycles, observation$row)
       patients[[id]] <- observation$patient
     }
