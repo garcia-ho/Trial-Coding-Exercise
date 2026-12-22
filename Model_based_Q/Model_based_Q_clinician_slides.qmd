@@ -24,6 +24,64 @@ format:
         .reveal .slides section.budget-teaching blockquote,
         .reveal .slides section.q-teaching blockquote { margin: .45em 0; }
         .reveal .slides section.budget-teaching .budget-teaching-grid { margin-top: .4em; }
+        /* Keep the original notation layout and give definitions the unused symbol width. */
+        .reveal .slides section.joint-design h2 { margin-bottom: .52em !important; }
+        .reveal section.joint-design .notation-grid {
+          grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+          gap: 44px;
+          margin: .76em 0 .6em;
+        }
+        .reveal section.joint-design .notation-grid .method-panel > p { margin: .5em 0; font-size: 22px; }
+        .reveal section.joint-design .notation-grid .method-panel > p:has(.panel-heading) {
+          margin: .66em 0 .38em;
+          font-size: inherit;
+        }
+        .reveal section.joint-design .notation-grid .method-panel > p:first-child { margin-top: 0; }
+        .reveal section.joint-design .notation-grid table col { width: auto !important; }
+        .reveal section.joint-design .notation-grid table :is(td, th) { padding-block: .20em; vertical-align: middle; }
+        .reveal section.joint-design .notation-grid table :is(td, th):first-child {
+          width: 1%;
+          white-space: nowrap;
+          padding-right: .65em;
+        }
+        .reveal section.joint-design .notation-grid blockquote { margin: .56em 0; }
+        .reveal section.joint-design .notation-grid blockquote p { margin: 0; }
+        .reveal section.joint-design .callout-line p { margin: .34em 0; }
+        /* Numerical examples on the right have a wider label column than the notation key. */
+        .reveal section.joint-design .notation-grid .method-panel + .method-panel table :is(td, th) {
+          width: auto;
+          white-space: normal;
+          padding: .28em .36em;
+        }
+        .reveal section.joint-design .notation-grid .method-panel + .method-panel table :is(td, th):first-child {
+          white-space: nowrap;
+        }
+        .reveal section.joint-design .notation-grid .method-panel + .method-panel table :is(td, th):not(:first-child) {
+          text-align: center;
+        }
+        .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type {
+          table-layout: auto;
+        }
+        .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type th:first-child {
+          width: auto !important;
+        }
+        .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type :is(th,td):last-child {
+          text-align: left;
+        }
+        .reveal section:is(.titration-plan,.weight-model) .notation-grid .method-panel + .method-panel table {
+          table-layout: fixed;
+        }
+        .reveal section:is(.titration-plan,.weight-model) .notation-grid .method-panel + .method-panel table th:first-child {
+          width: 30%;
+        }
+        .reveal .slides section:is(.joint-intro,.tox-model,.weight-model) { padding-top: 42px !important; }
+        .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid { margin: .58em 0 .4em; }
+        .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid .method-panel:first-child table :is(td,th) {
+          padding-block: .16em;
+        }
+        .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid blockquote { margin: .4em 0; }
+        .reveal section:is(.joint-intro,.tox-model,.weight-model) .callout-line { margin-top: .38em; }
+        .reveal section.weight-model .notation-grid .method-panel + .method-panel table :is(td, th) { padding-block: .19em; }
         </style>
 execute:
   echo: false
@@ -56,171 +114,369 @@ theme_set(theme_minimal(base_size = 16) +
         legend.position = "bottom", plot.margin = margin(5, 12, 5, 10)))
 ```
 
-## Objective and whole-course safety {.methods}
-
-The allocation policy $\pi$ **maximizes expected drug delivered** over the remaining treatment cycles. 
-
-- Each dose decision uses the patient's recorded treatment and DLT history.
-
-<div style="height: 1em;"></div>
-
-::: {.math-focus}
-> $$
-> N_j=\sum_{\ell=1}^{j}Y_\ell,\qquad
-> P_{\hat\theta}^{\pi}(N_K\ge m)\le\epsilon=0.05.
-> $$
-:::
-
-<div style="height: 1em;"></div>
-
-:::: {.method-grid}
-::: {.method-panel}
-[Recurrent-DLT endpoint]{.panel-heading}
-
-$Y_j=1$ indicates a new DLT in cycle $j$. 
-
-Treatment **stops at the** $m$-th DLT or after $K$ cycles. 
-:::
-
-::: {.method-panel}
-[Two distinct safety limits]{.panel-heading}
-
-1. The **5% course limit** applies to each patient's adaptive policy from enrollment, averaging over all outcome paths. 
-
-2. At every dosing decision, a separate limit requires $p_{\hat\theta}(h_j,d)\le\tau$.
-:::
-::::
-
-::: {.notes}
-The model governs the guarantee. The probability of any patient reaching the
-threshold across the full trial is a different estimand.
-:::
-
-## Logistic working model for recurrent DLTs {.methods}
-
-> $$
-> p_{\theta}(h_j,d)=P_{\theta}(Y_j=1\mid h_j,d)
-> =\operatorname{logit}^{-1}\!\left\{\alpha+\beta x(d)+\gamma R_j+\eta C_j\right\}.
-> $$
-
-<div style="height: 0.5em;"></div>
-
-:::: {.method-grid}
-::: {.method-panel}
-[History summaries]{.panel-heading}
-
-> $$
-> R_j=\sum_{\ell<j}\lambda_Y^{j-1-\ell}Y_\ell,\qquad
-> C_j=\sum_{\ell<j}\lambda_D^{j-1-\ell}x(d_\ell).
-> $$
-
-$R_1=C_1=0$. 
-
-The **fixed decay factors** weight recent observations more heavily when they lie between zero and one. (Rough Modeling)
-:::
 
 
-::: {.method-panel}
-[Decision state and transition]{.panel-heading}
 
-> $$
-> h_j=(j,r,d_{\mathrm{j-1}},y_{\mathrm{j-1}},R_j,C_j).
-> $$
 
-> $$
-> T(h_j,d,y)=(j+1,r+y,d,y,R_{j+1},C_{j+1}).
-> $$
+## Fully Titration or Adaptive Dosing {.methods .joint-design .joint-intro .titration-plan}
 
-The update uses $R_{j+1}=\lambda_YR_j+y$ and $C_{j+1}=\lambda_DC_j+x(d)$. 
-:::
-::::
-
-<div style="height: 0.5em;"></div>
-
-::: {.callout-line}
-$\hat\theta$ is the parameter vector used for prediction. $x(d)$ is the scaled current dose. The worked example and simulation hold $\hat\theta$ fixed.
-:::
-
-## Conditional value and risk budgets {.methods}
 
 :::: {.method-grid .notation-grid}
 ::: {.method-panel}
-[Key inputs]{.panel-heading}
+[Grade and category]{.panel-heading}
 
 | Symbol | Definition |
 |:--|:--|
-| $K,m$ | Cycles, stopping count |
-| $r$ | Prior DLT count |
-| $a(d)$ | Planned dose amount |
-| $b_j$ | Course-risk budget |
-| $\tau$ | Next-DLT limit |
-
-::: {.small}
-Count budget: $m-r$.<br>
-Probability budget: $b_j\in[0,1]$. $b_1=\epsilon$.
-:::
-:::
-
-::: {.method-panel}
-[Policy objective at state $h=h_j$]{.panel-heading}
-
-> $$
-> V(h,\pi)=E_{\hat\theta}^{\pi}\!\left[\sum_{\ell=j}^{K}A_\ell\mid h\right],
-> \qquad G(h,\pi)=P_{\hat\theta}^{\pi}(N_K\ge m\mid h).
-> $$
-
-> $$
-> W(h,b_j)=\max_{\pi:\,G(h,\pi)\le b_j}V(h,\pi).
-> $$
+| $Y_{T,ij}$ | Worst grade for participant $i$ in cycle $j$ |
+| $S_{ij}$ | Category that guides the next dose |
+| $\bar F_{ijr}$ | Predicted probability of grade $r$ or higher at the proposed dose |
 
 <div style="height: 1em;"></div>
 
-- $A_\ell$ is the **actual amount delivered** in cycle $\ell$, in mg, and is zero after discontinuation. A deterministic policy $\pi$ specifies a dose or STOP for each future history.
+[Routine titration]{.panel-heading}
 
-- At enrollment, $h_1=(1,0,\mathrm{NONE},0,0,0)$ and $G(h_1,\pi)\le b_1=\epsilon$ is the **whole-course constraint**.
+Dose levels are **2, 4, 8 and 16 mg**. If staying and increasing one level are both safe, choose the higher Q-value.
+
+:::
+
+::: {.method-panel}
+[Next dose after a treated cycle]{.panel-heading}
+
+| Grade $Y_{T,ij}$ | $S_{ij}$ | Probability | Next action |
+|:--:|:--:|:--:|:--|
+| 0–2 | **0** | $1-\bar F_{ij3}$ | Encourage escalation |
+| 3 | **1** | $\bar F_{ij3}-\bar F_{ij4}$ | Deescalate or stop |
+| 4–5 | **2** | $\bar F_{ij4}$ | Stop dosing immediately |
+
+
+<div style="height: 1em;"></div>
+
+[Rescue after grade 3 in cycle 3]{.panel-heading}
+
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 |
+|:--|--:|--:|--:|--:|--:|--:|
+| Planned dose (mg) | 2 | 4 | 8 | 8 | 16 | 16 |
+| Delivered dose (mg) | 2 | 4 | 8 | **4** | **8** | **8** |
+
+:::
+::::
+<div style="height: 0.5em;"></div>
+
+
+
+
+
+## Course utility and Q-learning in a weight-loss trial {.methods .joint-design .joint-intro .course-objective}
+
+- **Q-learning selects the next safe dose** to maximize expected course utility for weight loss and toxicity.
+
+<div style="height: 0.8em;"></div>
+
+:::: {.method-grid .notation-grid}
+::: {.method-panel}
+[Decision and endpoints]{.panel-heading}
+
+| Symbol | Definition |
+|:--|:--|
+| $E$ | 1 survive in the end with at least 5% weight loss, 0 otherwise |
+| $Z$ | 1 if any treated cycle has grade 4–5 toxicity, 0 otherwise |
+| $U(E,Z)$ | Final utility score |
+| $p_{EZ}$ | Chance of outcome $(E,Z)$ for the dose under consideration |
+| $j,\ h,\ d$ | Cycle, current history and dose |
+| $Q_j(h,d)$ | Expected utility and **optimal subsequent dosing** |
+
+:::
+
+::: {.method-panel}
+[One utility score at the end of the course]{.panel-heading}
+
+| Response | No grade 4–5 ($Z=0$) | Any grade 4–5 ($Z=1$) |
+|:--|:--:|:--:|
+| $E=1$ | **100** | **20** |
+| $E=0$ | **40** | **0** |
+
+> $$
+> U(E,Z)=40+60E-40Z-40EZ
+> $$
+
+<div style="height: 0.8em;"></div>
+
+[Expected utility of a candidate dose]{.panel-heading}
+
+> $$
+> Q_j(h,d)=100p_{10}+20p_{11}+40p_{00}+0p_{01}
+> $$
+
+- For each safe dose, predict the four outcome probabilities assuming optimal dosing thereafter. **Choose the dose with the highest Q-value.** 
+
 :::
 ::::
 
-## Clinical admissibility and starting-dose eligibility {.methods}
 
-:::: {.method-grid .admissibility-grid}
+
+
+
+
+## Ordinal model for toxicity during treatment {.methods .joint-design .tox-model}
+
+
+:::: {.method-grid .notation-grid}
 ::: {.method-panel}
-[Within-patient dose movements]{.panel-heading}
+[Toxicity notation]{.panel-heading}
 
-| Previous dose | No DLT | DLT and recovery |
-|:--|:--|:--|
-| L | L, M | Stop |
-| M | L, M, H | L |
-| H | M, H | M |
-
-<div style="height: 1em;"></div>
-
-- At $r\ge m$, discontinue. 
-
-- Below $m$, **permanent STOP** remains available with zero future dose and zero additional count risk under the working stopping convention.
+| Symbol | Definition |
+|:--|:--|
+| $d_{ij},\ a_{ij}$ | Planned and delivered doses |
+| $Y_{T,ij},\ S_{ij}$ | Worst grade and its category |
+| $G_{ij},\ C_{ij}$ | Prior toxicity and exposure |
+| $\lambda_T,\ \lambda_D$ | Retention fractions for toxicity and exposure |
+| $b_{Ti}$ | Individual toxicity random effect |
+| $F_{ijr},\ \alpha_r$ | Probability of grade at least $r$ and its logit intercept |
 :::
 
 ::: {.method-panel}
-[Filtering candidate doses]{.panel-heading}
+[Grade probabilities for thresholds 1–5]{.panel-heading}
+
+- For each threshold $r$, $F_{ijr} = P(Y_{T,ij} \ge r \mid h_{ij}, d_{ij}, b_{Ti})$ 
+
+- Scale doses by $x(d)=d/16$. Use ordered intercepts $\alpha_1>\cdots>\alpha_5$. The slopes $\beta_D,\beta_G,\beta_C$ for dose, 
 
 > $$
-> \mathcal A_{\mathrm{safe}}(h)=
-> \{d\in\mathcal A(h):p_{\hat\theta}(h,d)\le\tau\}.
+> \begin{aligned}
+> \operatorname{logit}(F_{ijr})=\alpha_r+\beta_D x(d_{ij})+\beta_G G_{ij}+\beta_C C_{ij}+b_{Ti}.
+> \end{aligned}
 > $$
-
-- Apply the same $\tau$ as threshold on the probability of DLT at the current dose. 
-
-- Also requires $G(h,\pi)\le b_j$.
 
 <div style="height: 0.6em;"></div>
 
-[Cohort opening rule]{.panel-heading}
+[History at the start of cycle $j$]{.panel-heading}
 
-- Cohort 1 starts at L if feasible. Later cohorts may open one higher start after **three evaluable first-cycle outcomes** at the immediately lower starting dose. Use Q to choose among open levels. 
+Set $G_{i1}=C_{i1}=0$. For $j\ge2$, weight earlier cycles by recency.
 
+> $$
+> \begin{aligned}
+> G_{ij}&=\sum_{\ell=1}^{j-1}\lambda_T^{\,j-1-\ell}S_{i\ell}
+> =\lambda_T G_{i,j-1}+S_{i,j-1}\\
+> C_{ij}&=\sum_{\ell=1}^{j-1}\lambda_D^{\,j-1-\ell}x(a_{i\ell})
+> =\lambda_D C_{i,j-1}+x(a_{i,j-1}).
+> \end{aligned}
+> $$
 :::
 ::::
 
+<div style="height: 0.6em;"></div>
+
+::: {.callout-line}
+**Priors.** Use $\operatorname{Beta}(2,2)$ priors for $\lambda_T,\lambda_D\in(0,1)$? Or it could be more informative.
+:::
+
+::: {.notes}
+**Notes**
+
+- Conditional on pre-cycle history $H_{ij}$, dose $d_{ij}$, patient effects $b_i$ and model parameters $\theta$, the threshold probability is $F_{ijr}=P(Y_{T,ij}\ge r\mid H_{ij},d_{ij},b_i,\theta)$.
+- Both histories are available before prescribing the current cycle. The recursions apply for $j\ge2$ in the initial simulation with consecutive treated cycles. For example, $G_{i3}=\lambda_T S_{i1}+S_{i2}$ and $C_{i3}=\lambda_D x(a_{i1})+x(a_{i2})$.
+- After recording the cycle, update $G_{i,j+1}=\lambda_TG_{ij}+S_{ij}$ and $C_{i,j+1}=\lambda_DC_{ij}+x(a_{ij})$. A retention fraction near zero puts most weight on the most recent cycle. A value near one preserves much more of the earlier history.
+- Each retention fraction has its own prior. The mean 0.5 is a prior summary. Estimate both fractions, and assess prior sensitivity in simulation.
+- For an exact grade $y$, use $p_{ijy}=F_{ijy}-F_{ij,y+1}$ with $F_{ij0}=1$ and $F_{ij6}=0$. The average of $F_{ij4}$ over the joint posterior is the predictive grade 4–5 risk.
+
+**Sources**
+
+- Multicycle_joint_titration.md, §§4–5 and §11, prior calibration and simulation.
+:::
+
+## Intermediate weight change and response probability {.methods .joint-design .weight-model}
+
+At each visit, **at least 5% weight loss from baseline** counts as a response.
+
+:::: {.method-grid .notation-grid}
+::: {.method-panel}
+[Efficacy notation]{.panel-heading}
+
+| Symbol | Definition |
+|:--|:--|
+| $W_{i0},\ W_{ij}$ | Baseline and visit-$j$ weights |
+| $\Delta_{ij}$ | Percent weight loss from baseline |
+| $E_{ij},\ q_{ij}$ | Response and its probability among survivors |
+| $X_{ij}$ | Retained exposure relative to 16 mg in every cycle |
+| $n_{ij},\ K$ | Cycles with a positive dose and total planned cycles ($K=6$) |
+| $w_{ij},\ b_{Ei}$ | Weight on the patient effect and the effect itself |
+| $\mu_E,\ \xi_M,\ \xi_n$ | Intercept and slopes for exposure and duration |
+:::
+
+::: {.method-panel}
+[Observed response at each visit]{.panel-heading}
+
+> $$
+> \Delta_{ij}=100\frac{W_{i0}-W_{ij}}{W_{i0}},\qquad
+> E_{ij}=\mathbf 1\{\Delta_{ij}\ge5\}
+> $$
+
+| Cycle | 0 | 1 | 2 | 3 | 4 |
+|:--|--:|--:|--:|--:|--:|
+| Weight (kg) | 100 | 97 | 95 | 95.4 | 93 |
+| Loss from baseline | 0% | 3% | 5% | 4.6% | 7% |
+| Response $E_{ij}$ | — | 0 | **1** | **0** | **1** |
+
+[Probability of current response]{.panel-heading}
+
+> $$
+> \operatorname{logit}(q_{ij})=\mu_E+\xi_M X_{ij}+\xi_n\,n_{ij}/K+w_{ij}b_{Ei}
+> $$
+
+The weight $w_{ij}$ increases with each treated cycle. After treatment stops, exposure $X_{ij}$ decays while $n_{ij}$ and $w_{ij}$ stay fixed.
+:::
+::::
+
+::: {.callout-line}
+**Response can reverse.** Even after $E_{i2}=1$, the next probability $q_{i3}$ stays below 1. Regaining 0.4 kg gives $E_{i3}=0$.
+:::
+
+::: {.notes}
+**Notes**
+
+- The threshold is equivalent to $W_{ij}\le0.95W_{i0}$. The comparison uses the same baseline throughout. Comparing with the previous visit instead would measure a further 5% loss over a single cycle. An ever-response indicator would answer a different question.
+- Here $q_{ij}=P(E_{ij}=1\mid\text{alive at }j,H_{ij},a_{ij},b_i,\theta)$. For finite logit values, $0<q_{ij}<1$. The binary response updates the joint posterior, including the persistent efficacy effect. Crossing the threshold does not set future probabilities to one. Keep exact weights for sensitivity analyses. The primary binary likelihood gives the same response code to 5% and 10% loss.
+- Let $a_{ij}$ denote delivered dose per planned administration, $\lambda_E$ the retention fraction, $M_{ij}$ retained exposure and $A_m$ the reference exposure from $m$ unit doses. Compute the exposure and loading as follows.
+
+$$
+\begin{aligned}
+M_{ij}&=\lambda_E M_{i,j-1}+a_{ij}, & A_m&=\sum_{\ell=0}^{m-1}\lambda_E^\ell\\
+X_{ij}&=\frac{M_{ij}}{16 A_K}, & w_{ij}&=\frac{A_{n_{ij}}}{A_K}.
+\end{aligned}
+$$
+
+- Initialize $M_{i0}=A_0=0$. The reference exposure equals 16 mg every cycle. Once dosing stops, exposure decays while $n_{ij}$ and $w_{ij}$ remain fixed. The initial simulation prior for $\lambda_E$ is also an independent $\operatorname{Beta}(2,2)$.
+- Among survivors, $E_i^*=E_{iK}$. Death by the endpoint gives $E_i^*=0$. Missing weights remain unknown. Evaluate response-to-nonresponse transitions in simulation. The proposal considers a lagged response term as a sensitivity analysis.
+
+**Sources**
+
+- Multicycle_joint_titration.md, §§2, 4–5, 8 and 11.
+:::
+
+## Correlation between toxicity and weight response {.methods .joint-design}
+
+Each participant keeps the **same pair of effects** across visits. The model estimates their correlation.
+
+:::: {.method-grid .notation-grid}
+::: {.method-panel}
+[Joint model notation]{.panel-heading}
+
+| Symbol | Definition |
+|:--|:--|
+| $b_{Ti},\ b_{Ei}$ | Toxicity and efficacy effects for participant $i$ |
+| $\sigma_T,\ \sigma_E$ | Standard deviations of the effects |
+| $\rho,\ \Sigma$ | Correlation and covariance matrix of the effects |
+| $N_2$ | Bivariate normal distribution |
+| $B_{ij}$ | Joint posterior of $\theta$ and $b_i$ before cycle $j$ |
+| $y,\ e$ | Grade and response indicator |
+| $p_{ijy},\ q_{ij}$ | Probability of grade $y$ and probability of response if alive |
+:::
+
+::: {.method-panel}
+[Persistent patient effects]{.panel-heading}
+
+> $$
+> b_i=(b_{Ti},b_{Ei})^\top\sim N_2(0,\Sigma),\quad
+> \Sigma=\begin{pmatrix}
+> \sigma_T^2&\rho\sigma_T\sigma_E\\
+> \rho\sigma_T\sigma_E&\sigma_E^2
+> \end{pmatrix}
+> $$
+
+With $\rho>0$, participants more likely to respond also tend to have higher toxicity risk. With $\rho<0$, the association reverses.
+
+[Joint prediction for a fully delivered dose]{.panel-heading}
+
+For grades 0–4, multiply within each posterior draw, then average.
+
+> $$
+> P(Y_{T,ij}=y,E_{ij}=e\mid H_{ij},d)=
+> \int p_{ijy}\,q_{ij}^{e}(1-q_{ij})^{1-e}\,dB_{ij}
+> $$
+
+For grade 5 (death), only the grade contributes to the likelihood.
+:::
+::::
+
+::: {.callout-line}
+**Illustration with $\rho=0.6$.** Two participants had grade 0 at 2 mg. At 4 mg, predicted grade 4–5 risk is **0.828%** for the nonresponder and **1.087%** for the responder. Only the first passes an illustrative 1% cycle limit.
+:::
+
+::: {.notes}
+**Notes**
+
+- Draw independent pairs across participants and retain each pair across visits. The efficacy contribution is $w_{ij}b_{Ei}$, so its covariance with $b_{Ti}$ at a fixed loading is $w_{ij}\rho\sigma_T\sigma_E$ before observing outcomes. The correlation describes latent effects, not the raw outcomes.
+- The proposal gives the two positive standard deviations independent half-normal priors with scale $s_b$. It uses an LKJ prior of shape 2 for the correlation, with density $\tfrac34(1-\rho^2)$ on $(-1,1)$. The scale 0.75 is a starting value for prior predictive checks only.
+- For a fully delivered cycle, assume independent residual innovations given history, parameters and patient effects among survivors. The grade mass is $p_{ijy}=F_{ijy}-F_{ij,y+1}$. Multiply the factors within each posterior draw before averaging. A living off-treatment visit contributes only the response factor.
+- The two-cycle illustration holds the population parameters fixed with both scales equal to one and $\lambda_E=0.7$. Both people had the same grade and dose. Only the cycle-1 response differs. With $\rho=0$, both 4 mg risks are 0.879%. The 1% limit serves only to illustrate eligibility.
+
+**Sources**
+
+- Multicycle_joint_titration.md, §§3–5 and §9, worked next-cycle decision.
+:::
+
+## Clinical eligibility and predictive safety limits {.methods .joint-design .joint-safety}
+
+Opening a new level requires **trial-wide safety review**. A clinician may stop dosing at any visit.
+
+:::: {.method-grid .notation-grid}
+::: {.method-panel}
+[Safety notation]{.panel-heading}
+
+| Symbol | Definition |
+|:--|:--|
+| $h,\ k,\ d$ | Pre-cycle state, last dose level and candidate dose |
+| $\mathcal C_j(h)$ | Clinically permitted doses |
+| $F_{ij4},\ B_{ij}$ | Conditional grade 4–5 risk and current joint posterior |
+| $r_j(h,d)$ | Predictive grade 4–5 risk this cycle |
+| $\pi_1,\ \pi_2$ | Cycle and course risk limits |
+| $c_j$ | Remaining course risk allowance |
+| $\mathcal A_j(h)$ | Doses that pass both risk limits |
+
+::: {.small}
+The **course target** is $P(Z_i=1)\le\pi_2$.
+
+**If no dose qualifies**, pause enrollment for review at entry. At later visits, end dosing and follow survivors with consent.
+:::
+:::
+
+::: {.method-panel}
+[Clinical review before the next dose]{.panel-heading}
+
+**Grades 0–2.** If cleared, stay or rise one level up to 16 mg. Symptoms may require a hold. Stop if they persist to the next decision.
+
+**Grade 3.** Hold dosing. After timely recovery and clearance, resume at the previously tolerated level $k-1$ and cap dosing there. Stop for grade 3 at 2 mg, recurrence during rescue or no safe restart.
+
+**Grades 4–5.** Stop dosing immediately. Continue follow-up after grade 4 when feasible. Grade 5 ends follow-up at death.
+
+[Risk limits for routine and rescue doses]{.panel-heading}
+
+> $$
+> \begin{aligned}
+> r_j(h,d)&=\int F_{ij4}(h,d,b_i,\theta)\,dB_{ij},\qquad c_1=\pi_2\\
+> \mathcal A_j(h)&=\{d\in\mathcal C_j(h):r_j(h,d)<\pi_1,\ r_j(h,d)\le c_j\}\\
+> c_{j+1}&=\frac{c_j-r_j(h,d)}{1-r_j(h,d)}\quad\text{if no grade 4–5 event occurs.}
+> \end{aligned}
+> $$
+:::
+::::
+
+::: {.small}
+Slides 7–18 use the earlier three-dose design with a dose-delivery objective and recurrent dose-limiting toxicities (DLTs).
+:::
+
+::: {.notes}
+**Notes**
+
+- These are proposed simulation rules. Clinicians may stop dosing at any time. Check willingness, medical clearance and protocol exclusions before any rechallenge. Opening a new level requires aggregate safety review. The limits and trial pause criteria need clinical input.
+- At entry only 2 mg is available. A standing rescue ceiling overrides routine escalation. Persistent symptoms can preclude an increase even at a low grade. If a grade 3 event occurs at 2 mg, if timely recovery or clearance fails, or if no safe prior level exists, end dosing.
+- A planned sequence of 2, 4, 8, 8, 16, 16 mg can become 2, 4, 8, 4, 4, 4 mg after grade 3 in cycle 3 and timely recovery.
+- Given current risk $r=r_j(h,d)$, use the same allowance on every event-free branch. The identity $r+(1-r)c_{j+1}=c_j$ bounds the course risk in a coherent predictive tree with no counted events after stopping. Continue safety surveillance. Reassess the bound under refitting, model error and delayed events.
+
+**Sources**
+
+- Multicycle_joint_titration.md, §§6–7, 11.
+:::
 
 ## Adaptive policy from cycle 2 {.methods .policy-example}
 
@@ -244,7 +500,7 @@ Here $d_3^{(y)}$ is the cycle-3 action if the cycle-2 outcome is $Y_2=y$.
 For example, $(M,H,L)$ gives M now, then H if $Y_2=0$ or L if $Y_2=1$. 
 
 - There are **18 policies** before applying $p_{\hat\theta}(h,d)\le\tau$ and the inherited risk budget $b_2$.
-- **Working example:** Keep $\hat\theta$ fixed through slides 5–9. In a learning trial, keep updating $\hat\theta$.
+- **Working example:** Keep $\hat\theta$ fixed through slides 7–11. In a learning trial, keep updating $\hat\theta$.
 
 ::: {.notes}
 The table exhausts the deterministic choices for these two remaining cycles
@@ -256,7 +512,7 @@ probabilities to compare three plans from the same starting state.
 
 ## Risk–value frontier at cycle 2 {.methods}
 
-- Compare three policies that start with M in cycle 2, using the state on slide 5 and the inherited budget $b_2=1.2\%$.
+- Compare three policies that start with M in cycle 2, using the state on slide 7 and the inherited budget $b_2=1.2\%$.
 
 :::: {.method-grid .cycle-two-example}
 ::: {.method-panel}
@@ -322,7 +578,7 @@ $\hat\gamma=\operatorname{logit}(0.12)-\hat\alpha$. All administered
 actions in the three plans pass the 20% next-DLT limit, with recovery
 before retreatment.
 With zero prior DLTs at cycle 2 and one cycle left after it, the no-DLT
-branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 8. The plot compares only these three plans from
+branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 10. The plot compares only these three plans from
 the 18 on the previous slide.
 :::
 
