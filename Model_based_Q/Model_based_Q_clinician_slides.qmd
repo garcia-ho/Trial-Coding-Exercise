@@ -99,8 +99,8 @@ threshold across the full trial is a different estimand.
 ## Logistic working model for recurrent DLTs {.methods}
 
 > $$
-> p_{\hat\theta}(h_j,d)=P_{\hat\theta}(Y_j=1\mid h_j,d)
-> =\operatorname{logit}^{-1}\!\left\{\hat\alpha+\hat\beta x(d)+\hat\gamma R_j+\hat\eta C_j\right\}.
+> p_{\theta}(h_j,d)=P_{\theta}(Y_j=1\mid h_j,d)
+> =\operatorname{logit}^{-1}\!\left\{\alpha+\beta x(d)+\gamma R_j+\eta C_j\right\}.
 > $$
 
 <div style="height: 0.5em;"></div>
