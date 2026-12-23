@@ -125,17 +125,6 @@
     }
   </style>
   <style>
-  .reveal .slides section.policy-example,
-  .reveal .slides section.budget-teaching,
-  .reveal .slides section.q-teaching { padding-top: 42px !important; font-size: 22px; }
-  .reveal .slides section.policy-example h2,
-  .reveal .slides section.budget-teaching h2,
-  .reveal .slides section.q-teaching h2 { margin-bottom: .48em !important; }
-  .reveal .slides section.policy-example table { margin: .35em auto; }
-  .reveal .slides section.policy-example table :is(td, th) { padding: .23em .42em; }
-  .reveal .slides section.budget-teaching blockquote,
-  .reveal .slides section.q-teaching blockquote { margin: .45em 0; }
-  .reveal .slides section.budget-teaching .budget-teaching-grid { margin-top: .4em; }
   /* Keep the original notation layout and give definitions the unused symbol width. */
   .reveal .slides section.joint-design h2 { margin-bottom: .52em !important; }
   .reveal section.joint-design .notation-grid {
@@ -171,21 +160,30 @@
   .reveal section.joint-design .notation-grid .method-panel + .method-panel table :is(td, th):not(:first-child) {
     text-align: center;
   }
-  .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type {
-    table-layout: auto;
+  /* Efficacy model and worked weight example on slide 3. */
+  .reveal section.weight-model .notation-grid {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: 36px;
   }
-  .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type th:first-child {
-    width: auto !important;
+  .reveal section.weight-model .notation-grid table:nth-of-type(2) :is(td,th) {
+    text-align: center;
+    padding-inline: .22em;
   }
-  .reveal section.titration-plan .notation-grid .method-panel + .method-panel table:first-of-type :is(th,td):last-child {
+  .reveal section.weight-model .notation-grid table:nth-of-type(2) :is(td,th):first-child {
     text-align: left;
-  }
-  .reveal section:is(.titration-plan,.weight-model) .notation-grid .method-panel + .method-panel table {
-    table-layout: fixed;
-  }
-  .reveal section:is(.titration-plan,.weight-model) .notation-grid .method-panel + .method-panel table th:first-child {
     width: 30%;
   }
+  .reveal section.weight-model .notation-grid .method-panel > p:has(.panel-heading) {
+    margin: .50em 0 .26em;
+  }
+  .reveal section.weight-model .notation-grid .method-panel > p:first-child { margin-top: 0; }
+  .reveal section.weight-model .notation-grid .method-panel > p:not(:has(.panel-heading)) { margin: .33em 0; font-size: 21px; }
+  .reveal .slides section.weight-model h2 { margin-bottom: .36em !important; }
+  .reveal section.weight-model .notation-grid .method-panel > p:not(:first-child):has(.panel-heading) { margin-top: .4em; }
+  .reveal section.weight-model .notation-grid .method-panel p:first-child { margin-bottom: .25em; }
+  .reveal section.weight-model .notation-grid .method-panel:first-child table:first-of-type { margin-bottom: .32em; }
+  .reveal section.weight-model .notation-grid .method-panel blockquote { margin: .32em 0; }
+  .reveal section.weight-model .notation-grid .method-panel blockquote:last-child { margin-bottom: 0; }
   .reveal .slides section:is(.joint-intro,.tox-model,.weight-model) { padding-top: 42px !important; }
   .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid { margin: .58em 0 .4em; }
   .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid .method-panel:first-child table :is(td,th) {
@@ -193,7 +191,94 @@
   }
   .reveal section:is(.joint-intro,.tox-model,.weight-model) .notation-grid blockquote { margin: .4em 0; }
   .reveal section:is(.joint-intro,.tox-model,.weight-model) .callout-line { margin-top: .38em; }
-  .reveal section.weight-model .notation-grid .method-panel + .method-panel table :is(td, th) { padding-block: .19em; }
+  /* Decision slides share the existing notation and formula panels. */
+  .reveal .slides section.decision { padding-top: 42px !important; }
+  .reveal section.decision .notation-grid { margin: .62em 0 .48em; }
+  .reveal section.decision .notation-grid blockquote { margin: .46em 0; }
+  .reveal section.decision .notation-grid .method-panel > p:has(.panel-heading) { margin-top: .58em; }
+  .reveal section.decision .notation-grid .method-panel > p:first-child { margin-top: 0; }
+  .reveal section.action-set .notation-grid .method-panel + .method-panel table :is(td,th):nth-child(3) { text-align: left; }
+  .reveal .slides section.action-set .notation-grid blockquote math[display=block] { font-size: 22px; }
+  .reveal section.decision:is(.comparison,.path-example) > p { font-size: 22px; margin: .52em 0; }
+  .reveal section.decision:is(.comparison,.path-example) table { width: 100%; font-size: 20px; }
+  .reveal section.decision:is(.comparison,.path-example) table :is(td,th) { padding: .29em .45em; }
+  .reveal .slides section.comparison blockquote { margin: .42em 0; }
+  .reveal section.comparison table tbody tr:last-child td:nth-child(4),
+  .reveal section.comparison table tbody tr:last-child td:last-child { color: var(--warm); }
+  .reveal section.path-example .path-columns { gap: 45px; margin: .78em 0 .45em; font-size: 22px; }
+  .reveal section.path-example .path-columns .method-panel p { margin: .32em 0; }
+  /* Page 10. Arrows follow the order of the dose decision. */
+  .reveal .slides section.overview-trial { padding: 40px 54px !important; }
+  .reveal .overview-trial .entry-rule { font-size: 22px; color: #dce4ed; border-bottom: 1px solid #374653; }
+  .reveal .overview-trial .entry-rule p { margin: .4em 0 .72em; }
+  .reveal .overview-trial .trial-path {
+    display: grid; grid-template-columns: 19% 19% 24% 19% 19%; margin-top: 25px;
+  }
+  .reveal .overview-trial .trial-step { text-align: center; position: relative; padding: 0 8px; font-size: 20px; color: #dce4ed; }
+  .reveal .overview-trial .trial-step p { margin: .48em 0; line-height: 1.28; }
+  .reveal .overview-trial .trial-step p:last-child { margin-bottom: 0; }
+  .reveal .overview-trial .trial-step .symbol {
+    display: grid; place-items: center; margin: 0 auto 13px; width: 68px; height: 68px;
+    color: var(--accent); background: #13282b; border: 2px solid #477f78; border-radius: 50%;
+  }
+  .reveal .overview-trial .symbol svg {
+    width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .reveal .overview-trial .trial-step:not(:last-child)::after {
+    content: ""; position: absolute; left: calc(50% + 47px); top: 35px;
+    width: calc(100% - 94px); border-top: 2px solid #77aea8;
+  }
+  .reveal .overview-trial .trial-step:nth-child(2)::after { width: calc(113.16% - 94px); }
+  .reveal .overview-trial .trial-step:nth-child(3)::after { width: calc(89.58% - 94px); }
+  .reveal .overview-trial .trial-step:not(:first-child)::before {
+    content: ""; position: absolute; left: calc(50% - 59px); top: 30px; width: 10px; height: 10px;
+    border-right: 2px solid #77aea8; border-top: 2px solid #77aea8; transform: rotate(45deg);
+  }
+  .reveal .overview-trial .step-title { font-size: 23px; color: var(--accent); font-weight: 600; }
+  .reveal .overview-trial .step-math { line-height: 1.5; color: #f8fbff; }
+  .reveal .overview-trial .trial-step math[display=block] { font-size: 21px; color: #f8fbff; }
+  .reveal .overview-trial .cycle-return {
+    position: relative; margin: 15px 9.5% 46px; height: 29px;
+    border: 2px solid #7caad6; border-top: none; border-radius: 0 0 16px 16px;
+  }
+  .reveal .overview-trial .cycle-return p { margin: 0; }
+  .reveal .overview-trial .return-label {
+    position: absolute; left: 50%; bottom: 0; transform: translate(-50%,50%);
+    color: #b1d7ff; white-space: nowrap; background: var(--r-background-color); padding: 0 22px;
+    font-size: 21px;
+  }
+  .reveal .overview-trial .return-label strong { color: inherit; }
+  .reveal .overview-trial .cycle-return::before {
+    content: ""; position: absolute; top: 1px; left: -7px; width: 10px; height: 10px;
+    border-top: 2px solid #7caad6; border-left: 2px solid #7caad6; transform: rotate(45deg);
+  }
+  .reveal .overview-trial .trial-exits {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 46px; padding-top: 12px;
+    border-top: 1px solid #374653; font-size: 20px; color: #dce4ed;
+  }
+  .reveal .overview-trial .trial-exits p { margin: .22em 0; }
+  .reveal .overview-trial .exit-title { font-size: 22px; font-weight: 600; color: var(--accent); }
+  .reveal .overview-trial :is(.stop-rule,.stop-exit .exit-title) { color: var(--warm); }
+  .reveal .overview-trial .trial-step:nth-child(3) math[display=block] { font-size: 18.5px; }
+  .reveal .overview-trial .trial-step:nth-child(4) math[display=block] { font-size: 20px; }
+  .reveal .overview-trial .trial-step:nth-child(3) p { margin: .32em 0; }
+  .reveal .overview-trial .trial-step:nth-child(3) p:has(.step-title) { margin-bottom: .48em; }
+  .reveal section.path-example table col { width: auto !important; }
+  .reveal section.path-example table :is(td,th):first-child { width: 22%; white-space: nowrap; }
+  .reveal section.path-example table :is(td,th):not(:first-child) { width: 13%; }
+  .reveal section.decision .callout-line { margin-top: .45em; }
+  /* Slide 4: keep the two priors above the full-width predictive equation. */
+  .reveal section.correlation-layout .notation-grid {
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+    gap: 38px;
+  }
+  .reveal section.correlation-layout .notation-grid .method-panel p:has(.panel-heading) { margin: 0 0 .35em; }
+  .reveal section.correlation-layout .notation-grid .method-panel p:not(:first-child):has(.panel-heading) { margin-top: .6em; }
+  .reveal section.correlation-layout .notation-grid table :is(th,td) { padding-block: .33em; }
+  .reveal section.correlation-layout .posterior-row { margin-top: .8em; padding-top: .62em; border-top: 1px solid #445364; }
+  .reveal section.correlation-layout .posterior-row > p { margin: .35em 0; font-size: 22px; }
+  .reveal section.correlation-layout .posterior-row > p:first-child { font-size: inherit; margin-top: 0; }
+  .reveal section.correlation-layout .posterior-row > blockquote { margin: .46em 0; }
   </style>
 </head>
 <body class="quarto-dark">
@@ -201,129 +286,14 @@
     <div class="slides">
 
 
-<section id="fully-titration-or-adaptive-dosing" class="slide level2 methods joint-design joint-intro titration-plan">
-<h2>Fully Titration or Adaptive Dosing</h2>
-<div class="method-grid notation-grid">
-<div class="method-panel">
-<p><span class="panel-heading">Grade and category</span></p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">Y_{T,ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Worst grade for participant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> in cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">S_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Category that guides the next dose</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><annotation encoding="application/x-tex">\bar F_{ijr}</annotation></semantics></math></td>
-<td style="text-align: left;">Predicted probability of grade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> or higher at the proposed dose</td>
-</tr>
-</tbody>
-</table>
-<div style="height: 1em;">
-
-</div>
-<p><span class="panel-heading">Routine titration</span></p>
-<p>Dose levels are <strong>2, 4, 8 and 16&nbsp;mg</strong>. If staying and increasing one level are both safe, choose the higher Q-value.</p>
-</div>
-<div class="method-panel">
-<p><span class="panel-heading">Next dose after a treated cycle</span></p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Grade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">Y_{T,ij}</annotation></semantics></math></th>
-<th style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">S_{ij}</annotation></semantics></math></th>
-<th style="text-align: center;">Probability</th>
-<th style="text-align: left;">Next action</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">0–2</td>
-<td style="text-align: center;"><strong>0</strong></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">1-\bar F_{ij3}</annotation></semantics></math></td>
-<td style="text-align: left;">Encourage escalation</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;"><strong>1</strong></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi><mn>3</mn></mrow></msub><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\bar F_{ij3}-\bar F_{ij4}</annotation></semantics></math></td>
-<td style="text-align: left;">Deescalate or stop</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">4–5</td>
-<td style="text-align: center;"><strong>2</strong></td>
-<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>F</mi><mo accent="true">‾</mo></mover><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><annotation encoding="application/x-tex">\bar F_{ij4}</annotation></semantics></math></td>
-<td style="text-align: left;">Stop dosing immediately</td>
-</tr>
-</tbody>
-</table>
-<div style="height: 1em;">
-
-</div>
-<p><span class="panel-heading">Rescue after grade 3 in cycle 3</span></p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Cycle</th>
-<th style="text-align: right;">1</th>
-<th style="text-align: right;">2</th>
-<th style="text-align: right;">3</th>
-<th style="text-align: right;">4</th>
-<th style="text-align: right;">5</th>
-<th style="text-align: right;">6</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Planned dose (mg)</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Delivered dose (mg)</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;"><strong>4</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div style="height: 0.5em;">
-
-</div>
-</section>
-<section id="course-utility-and-q-learning-in-a-weight-loss-trial" class="slide level2 methods joint-design joint-intro course-objective">
-<h2>Course utility and Q-learning in a weight-loss trial</h2>
+<section id="q-learning-based-titration-trial" class="slide level2 methods joint-design joint-intro course-objective">
+<h2>Q-learning based titration trial</h2>
 <ul>
-<li><strong>Q-learning selects the next safe dose</strong> to maximize expected course utility for weight loss and toxicity.</li>
+<li>Q-learning adaptively assigns doses to maximize the expected utility of the full course.</li>
 </ul>
-<div style="height: 0.8em;">
-
-</div>
 <div class="method-grid notation-grid">
 <div class="method-panel">
-<p><span class="panel-heading">Decision and endpoints</span></p>
+<p><span class="panel-heading">Outcomes and decisions</span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -332,39 +302,45 @@
 <thead>
 <tr class="header">
 <th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></td>
-<td style="text-align: left;">1 survive in the end with at least 5% weight loss, 0 otherwise</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{T,ij},\ S_{ij}</annotation></semantics></math></td>
+<td style="text-align: left;">Worst grade and its category. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_{T,ij}\in \{0,1,2,3,4,5\}</annotation></semantics></math></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>E</mi></msub><annotation encoding="application/x-tex">Y_E</annotation></semantics></math></td>
+<td style="text-align: left;">1 if alive with at least 5% weight loss compared to baseline, 0 otherwise</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math></td>
-<td style="text-align: left;">1 if any treated cycle has grade 4–5 toxicity, 0 otherwise</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U(E,Z)</annotation></semantics></math></td>
-<td style="text-align: left;">Final utility score</td>
+<td style="text-align: left;">1 if any treated cycle has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_{T,ij}\in \{4,5\}</annotation></semantics></math> toxicity, 0 otherwise</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>E</mi><mi>Z</mi></mrow></msub><annotation encoding="application/x-tex">p_{EZ}</annotation></semantics></math></td>
-<td style="text-align: left;">Chance of outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(E,Z)</annotation></semantics></math> for the dose under consideration</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>d</mi></mrow><annotation encoding="application/x-tex">j,\ h,\ d</annotation></semantics></math></td>
-<td style="text-align: left;">Cycle, current history and dose</td>
+<td style="text-align: left;">Cycle, state and candidate dose</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q_j(h,d)</annotation></semantics></math></td>
-<td style="text-align: left;">Expected utility and <strong>optimal subsequent dosing</strong></td>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\pi^*</annotation></semantics></math></td>
+<td style="text-align: left;">Optimal policy for later cycles</td>
 </tr>
 </tbody>
 </table>
+<div style="height: 0.4em;">
+
+</div>
+<p><span class="panel-heading">Next dose</span></p>
+<p>Accesible dose set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal A_j(h)</annotation></semantics></math>,</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">max</mi></mrow><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mspace width="0.222em"></mspace><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+d_j^*(h)\in\underset{d\in\mathcal A_j(h)}{\arg\max}\ Q_j(h,d)
+</annotation></semantics></math></p>
+</blockquote>
 </div>
 <div class="method-panel">
-<p><span class="panel-heading">One utility score at the end of the course</span></p>
+<p><span class="panel-heading">Course utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> scored once at the end of the trial</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -375,37 +351,45 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E=1</annotation></semantics></math></td>
-<td style="text-align: center;"><strong>100</strong></td>
-<td style="text-align: center;"><strong>20</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>E</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_E=1</annotation></semantics></math></td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">20</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E=0</annotation></semantics></math></td>
-<td style="text-align: center;"><strong>40</strong></td>
-<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>E</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_E=0</annotation></semantics></math></td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">0</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn><mo>+</mo><mn>60</mn><mi>E</mi><mo>−</mo><mn>40</mn><mi>Z</mi><mo>−</mo><mn>40</mn><mi>E</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">
-U(E,Z)=40+60E-40Z-40EZ
-</annotation></semantics></math></p>
-</blockquote>
-<div style="height: 0.8em;">
+<div style="height: 0.4em;">
 
 </div>
-<p><span class="panel-heading">Expected utility of a candidate dose</span></p>
+<p><span class="panel-heading">Expected utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> before cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></p>
+<p>For dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> now and policy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>π</mi><mo>*</mo></msup><annotation encoding="application/x-tex">\pi^*</annotation></semantics></math> thereafter, weight each score by the predicted probability of its final outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(e,z)</annotation></semantics></math>.</p>
 <blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn><msub><mi>p</mi><mn>10</mn></msub><mo>+</mo><mn>20</mn><msub><mi>p</mi><mn>11</mn></msub><mo>+</mo><mn>40</mn><msub><mi>p</mi><mn>00</mn></msub><mo>+</mo><mn>0</mn><msub><mi>p</mi><mn>01</mn></msub></mrow><annotation encoding="application/x-tex">
-Q_j(h,d)=100p_{10}+20p_{11}+40p_{00}+0p_{01}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>𝔼</mi><msup><mi>π</mi><mo>*</mo></msup></msup><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>,</mo><mi>z</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>P</mi><msup><mi>π</mi><mo>*</mo></msup></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>=</mo><mi>e</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+Q_j(h,d)&amp;=\mathbb E^{\pi^*}\!\left[U(Y_E,Z)\mid h,d\right]\\
+&amp;=\sum_{e,z\in\{0,1\}} U(e,z)\,P^{\pi^*}(Y_E=e,Z=z\mid h,d).
+\end{aligned}
 </annotation></semantics></math></p>
 </blockquote>
-<p>For each safe dose, predict the four outcome probabilities assuming optimal dosing thereafter. <strong>Choose the dose with the highest Q-value.</strong></p>
 </div>
 </div>
 </section>
-<section id="ordinal-model-for-toxicity-during-treatment" class="slide level2 methods joint-design tox-model">
-<h2>Ordinal model for toxicity during treatment</h2>
+<section id="toxicity-model" class="slide level2 methods joint-design tox-model">
+<h2>Toxicity Model</h2>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>α</mi><mi>r</mi></msub><mo>+</mo><msub><mi>β</mi><mi>D</mi></msub><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>β</mi><mi>G</mi></msub><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mi>C</mi></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\operatorname{logit}(F_{ijr})=\alpha_r+\beta_D x(d_{ij})+\beta_G G_{ij}+\beta_C C_{ij}+b_{Ti}.
+\end{aligned}
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.4em;">
+
+</div>
 <div class="method-grid notation-grid">
 <div class="method-panel">
 <p><span class="panel-heading">Toxicity notation</span></p>
@@ -426,8 +410,8 @@ Q_j(h,d)=100p_{10}+20p_{11}+40p_{00}+0p_{01}
 <td style="text-align: left;">Planned and delivered doses</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{T,ij},\ S_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Worst grade and its category</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">S_{ij}</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">S_{ij}=0</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_{T,ij}\in \{0,1,2\}</annotation></semantics></math>. 1 if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">Y_{T,ij}=3</annotation></semantics></math>. 2 if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_{T,ij}\in \{4,5\}</annotation></semantics></math></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{ij},\ C_{ij}</annotation></semantics></math></td>
@@ -451,17 +435,11 @@ Q_j(h,d)=100p_{10}+20p_{11}+40p_{00}+0p_{01}
 <div class="method-panel">
 <p><span class="panel-heading">Grade probabilities for thresholds 1–5</span></p>
 <ul>
-<li><p>For each threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mi>r</mi><mo>∣</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{ijr} = P(Y_{T,ij} \ge r \mid h_{ij}, d_{ij}, b_{Ti})</annotation></semantics></math></p></li>
-<li><p>Scale doses by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">x(d)=d/16</annotation></semantics></math>. Use ordered intercepts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>&gt;</mo><mi>⋯</mi><mo>&gt;</mo><msub><mi>α</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">\alpha_1&gt;\cdots&gt;\alpha_5</annotation></semantics></math>. The slopes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>D</mi></msub><mo>,</mo><msub><mi>β</mi><mi>G</mi></msub><mo>,</mo><msub><mi>β</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\beta_D,\beta_G,\beta_C</annotation></semantics></math> for dose,</p></li>
+<li><p>For each threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mi>r</mi><mo>∣</mo><msub><mi>h</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{ijr} = P(Y_{T,ij} \ge r \mid h_{ij}, d_{ij}, b_{Ti})</annotation></semantics></math>.</p></li>
+<li><p>Scale doses by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>d</mi><mi>/</mi><mtext mathvariant="normal">max doses</mtext></mrow><annotation encoding="application/x-tex">x(d)=d/\text{max doses}</annotation></semantics></math>.</p></li>
+<li><p>Use ordered intercepts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mn>1</mn></msub><mo>&gt;</mo><mi>⋯</mi><mo>&gt;</mo><msub><mi>α</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">\alpha_1&gt;\cdots&gt;\alpha_5</annotation></semantics></math>.</p></li>
 </ul>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>α</mi><mi>r</mi></msub><mo>+</mo><msub><mi>β</mi><mi>D</mi></msub><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>β</mi><mi>G</mi></msub><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mi>C</mi></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
-\begin{aligned}
-\operatorname{logit}(F_{ijr})=\alpha_r+\beta_D x(d_{ij})+\beta_G G_{ij}+\beta_C C_{ij}+b_{Ti}.
-\end{aligned}
-</annotation></semantics></math></p>
-</blockquote>
-<div style="height: 0.6em;">
+<div style="height: 0.4em;">
 
 </div>
 <p><span class="panel-heading">History at the start of cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></span></p>
@@ -478,48 +456,27 @@ C_{ij}&amp;=\sum_{\ell=1}^{j-1}\lambda_D^{\,j-1-\ell}x(a_{i\ell})
 </blockquote>
 </div>
 </div>
-<div style="height: 0.6em;">
+<div style="height: 0.4em;">
 
 </div>
 <div class="callout-line">
 <p><strong>Priors.</strong> Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Beta</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Beta}(2,2)</annotation></semantics></math> priors for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>T</mi></msub><mo>,</mo><msub><mi>λ</mi><mi>D</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\lambda_T,\lambda_D\in(0,1)</annotation></semantics></math>? Or it could be more informative.</p>
 </div>
-<aside class="notes">
-<p><strong>Notes</strong></p>
-<ul>
-<li>Conditional on pre-cycle history <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">H_{ij}</annotation></semantics></math>, dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">d_{ij}</annotation></semantics></math>, patient effects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> and model parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>, the threshold probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mi>r</mi><mo>∣</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{ijr}=P(Y_{T,ij}\ge r\mid H_{ij},d_{ij},b_i,\theta)</annotation></semantics></math>.</li>
-<li>Both histories are available before prescribing the current cycle. The recursions apply for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j\ge2</annotation></semantics></math> in the initial simulation with consecutive treated cycles. For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mn>3</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>T</mi></msub><msub><mi>S</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>S</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">G_{i3}=\lambda_T S_{i1}+S_{i2}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mn>3</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>D</mi></msub><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{i3}=\lambda_D x(a_{i1})+x(a_{i2})</annotation></semantics></math>.</li>
-<li>After recording the cycle, update <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>T</mi></msub><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{i,j+1}=\lambda_TG_{ij}+S_{ij}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>λ</mi><mi>D</mi></msub><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C_{i,j+1}=\lambda_DC_{ij}+x(a_{ij})</annotation></semantics></math>. A retention fraction near zero puts most weight on the most recent cycle. A value near one preserves much more of the earlier history.</li>
-<li>Each retention fraction has its own prior. The mean 0.5 is a prior summary. Estimate both fractions, and assess prior sensitivity in simulation.</li>
-<li>For an exact grade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi>y</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">p_{ijy}=F_{ijy}-F_{ij,y+1}</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>0</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F_{ij0}=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>6</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F_{ij6}=0</annotation></semantics></math>. The average of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><annotation encoding="application/x-tex">F_{ij4}</annotation></semantics></math> over the joint posterior is the predictive grade 4–5 risk.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Multicycle_joint_titration.md, §§4–5 and §11, prior calibration and simulation.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
-<section id="intermediate-weight-change-and-response-probability" class="slide level2 methods joint-design weight-model">
-<h2>Intermediate weight change and response probability</h2>
-<p>At each visit, <strong>at least 5% weight loss from baseline</strong> counts as a response.</p>
+<section id="efficacy-model" class="slide level2 methods joint-design weight-model">
+<h2>Efficacy Model</h2>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mi>E</mi></msub><mo>+</mo><msub><mi>ξ</mi><mi>M</mi></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>ξ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+\operatorname{logit}(q_{ij})=\mu_E+\xi_M X_{ij}+\xi_n(n_{ij}/K)+w_{ij}b_{Ei}
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.6em;">
+
+</div>
 <div class="method-grid notation-grid">
 <div class="method-panel">
-<p><span class="panel-heading">Efficacy notation</span></p>
+<p><span class="panel-heading">Model inputs and coefficients</span></p>
 <table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Symbol</th>
@@ -529,43 +486,22 @@ C_{ij}&amp;=\sum_{\ell=1}^{j-1}\lambda_D^{\,j-1-\ell}x(a_{i\ell})
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">W_{i0},\ W_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Baseline and visit-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> weights</td>
+<td style="text-align: left;">Baseline and cycle-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> weights</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">\Delta_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Percent weight loss from baseline</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>θ</mi></mrow><annotation encoding="application/x-tex">b_i,\ \theta</annotation></semantics></math></td>
+<td style="text-align: left;">Patient random effects and model parameters</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ij},\ q_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Response and its probability among survivors</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">X_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Retained exposure relative to 16 mg in every cycle</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>K</mi></mrow><annotation encoding="application/x-tex">n_{ij},\ K</annotation></semantics></math></td>
-<td style="text-align: left;">Cycles with a positive dose and total planned cycles (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">K=6</annotation></semantics></math>)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_{ij},\ b_{Ei}</annotation></semantics></math></td>
-<td style="text-align: left;">Weight on the patient effect and the effect itself</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>E</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>ξ</mi><mi>M</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>ξ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\mu_E,\ \xi_M,\ \xi_n</annotation></semantics></math></td>
-<td style="text-align: left;">Intercept and slopes for exposure and duration</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">b_{Ei}</annotation></semantics></math></td>
+<td style="text-align: left;">Patient random efficacy effect</td>
 </tr>
 </tbody>
 </table>
+<div style="height: 0.6em;">
+
 </div>
-<div class="method-panel">
-<p><span class="panel-heading">Observed response at each visit</span></p>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>100</mn><mfrac><mrow><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">
-\Delta_{ij}=100\frac{W_{i0}-W_{ij}}{W_{i0}},\qquad
-E_{ij}=\mathbf 1\{\Delta_{ij}\ge5\}
-</annotation></semantics></math></p>
-</blockquote>
+<p><span class="panel-heading">Example of a reversible response</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -587,15 +523,15 @@ E_{ij}=\mathbf 1\{\Delta_{ij}\ge5\}
 <td style="text-align: right;">93</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Loss from baseline</td>
-<td style="text-align: right;">0%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">4.6%</td>
-<td style="text-align: right;">7%</td>
+<td style="text-align: left;">Loss (%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Response <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">E_{ij}</annotation></semantics></math></td>
+<td style="text-align: left;">Response <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">Y_{E,ij}</annotation></semantics></math></td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;"><strong>1</strong></td>
@@ -604,57 +540,40 @@ E_{ij}=\mathbf 1\{\Delta_{ij}\ge5\}
 </tr>
 </tbody>
 </table>
-<p><span class="panel-heading">Probability of current response</span></p>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>μ</mi><mi>E</mi></msub><mo>+</mo><msub><mi>ξ</mi><mi>M</mi></msub><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>ξ</mi><mi>n</mi></msub><mspace width="0.167em"></mspace><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><mi>K</mi><mo>+</mo><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-\operatorname{logit}(q_{ij})=\mu_E+\xi_M X_{ij}+\xi_n\,n_{ij}/K+w_{ij}b_{Ei}
-</annotation></semantics></math></p>
-</blockquote>
-<p>The weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">w_{ij}</annotation></semantics></math> increases with each treated cycle. After treatment stops, exposure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">X_{ij}</annotation></semantics></math> decays while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">n_{ij}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">w_{ij}</annotation></semantics></math> stay fixed.</p>
 </div>
-</div>
-<div class="callout-line">
-<p><strong>Response can reverse.</strong> Even after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">E_{i2}=1</annotation></semantics></math>, the next probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mn>3</mn></mrow></msub><annotation encoding="application/x-tex">q_{i3}</annotation></semantics></math> stays below 1. Regaining 0.4&nbsp;kg gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mn>3</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_{i3}=0</annotation></semantics></math>.</p>
-</div>
-<aside class="notes">
-<p><strong>Notes</strong></p>
+<div class="method-panel">
+<p><span class="panel-heading">Observed response and its probability</span></p>
 <ul>
-<li>The threshold is equivalent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≤</mo><mn>0.95</mn><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mrow><annotation encoding="application/x-tex">W_{ij}\le0.95W_{i0}</annotation></semantics></math>. The comparison uses the same baseline throughout. Comparing with the previous visit instead would measure a further 5% loss over a single cycle. An ever-response indicator would answer a different question.</li>
-<li>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mrow><mtext mathvariant="normal">alive at </mtext><mspace width="0.333em"></mspace></mrow><mi>j</mi><mo>,</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q_{ij}=P(E_{ij}=1\mid\text{alive at }j,H_{ij},a_{ij},b_i,\theta)</annotation></semantics></math>. For finite logit values, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;q_{ij}&lt;1</annotation></semantics></math>. The binary response updates the joint posterior, including the persistent efficacy effect. Crossing the threshold does not set future probabilities to one. Keep exact weights for sensitivity analyses. The primary binary likelihood gives the same response code to 5% and 10% loss.</li>
-<li>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">a_{ij}</annotation></semantics></math> denote delivered dose per planned administration, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>E</mi></msub><annotation encoding="application/x-tex">\lambda_E</annotation></semantics></math> the retention fraction, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">M_{ij}</annotation></semantics></math> retained exposure and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>m</mi></msub><annotation encoding="application/x-tex">A_m</annotation></semantics></math> the reference exposure from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> unit doses. Compute the exposure and loading as follows.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">q_{ij}</annotation></semantics></math> is the chance of <strong>at least 5% weight loss</strong> compared to baseline.</li>
 </ul>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>λ</mi><mi>E</mi></msub><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>A</mi><mi>m</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><msubsup><mi>λ</mi><mi>E</mi><mi>ℓ</mi></msubsup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mn>16</mn><msub><mi>A</mi><mi>K</mi></msub></mrow></mfrac><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><msub><mi>A</mi><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></msub><msub><mi>A</mi><mi>K</mi></msub></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>100</mn><mspace width="0.167em"></mspace><mfrac><mrow><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>−</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><msub><mi>W</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>≥</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mrow><mtext mathvariant="normal">alive at </mtext><mspace width="0.333em"></mspace></mrow><mi>j</mi><mo>,</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
-M_{ij}&amp;=\lambda_E M_{i,j-1}+a_{ij}, &amp; A_m&amp;=\sum_{\ell=0}^{m-1}\lambda_E^\ell\\
-X_{ij}&amp;=\frac{M_{ij}}{16 A_K}, &amp; w_{ij}&amp;=\frac{A_{n_{ij}}}{A_K}.
+\Delta_{ij}&amp;=100\,\frac{W_{i0}-W_{ij}}{W_{i0}},\qquad Y_{E,ij}=\mathbf 1\{\Delta_{ij}\ge 5\}\\
+q_{ij}&amp;=P(Y_{E,ij}=1\mid\text{alive at }j,H_{ij},a_{ij},b_i,\theta)
 \end{aligned}
 </annotation></semantics></math></p>
+</blockquote>
+<p><span class="panel-heading">Exposure and time on treatment</span></p>
 <ul>
-<li>Initialize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M_{i0}=A_0=0</annotation></semantics></math>. The reference exposure equals 16&nbsp;mg every cycle. Once dosing stops, exposure decays while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">n_{ij}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">w_{ij}</annotation></semantics></math> remain fixed. The initial simulation prior for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>E</mi></msub><annotation encoding="application/x-tex">\lambda_E</annotation></semantics></math> is also an independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Beta</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Beta}(2,2)</annotation></semantics></math>.</li>
-<li>Among survivors, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>K</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_i^*=E_{iK}</annotation></semantics></math>. Death by the endpoint gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>i</mi><mo>*</mo></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_i^*=0</annotation></semantics></math>. Missing weights remain unknown. Evaluate response-to-nonresponse transitions in simulation. The proposal considers a lagged response term as a sensitivity analysis.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">M_{ij}</annotation></semantics></math> is retained exposure, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">n_{ij}</annotation></semantics></math> counts treated cycles and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>m</mi></msub><annotation encoding="application/x-tex">A_m</annotation></semantics></math> is exposure from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> unit doses. Start at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M_{i0}=A_0=0</annotation></semantics></math>.</li>
 </ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Multicycle_joint_titration.md, §§2, 4–5, 8 and 11.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>λ</mi><mi>E</mi></msub><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>1</mn></mrow><mi>j</mi></munderover><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>a</mi><mrow><mi>i</mi><mi>ℓ</mi></mrow></msub><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>A</mi><mi>m</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>ℓ</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></munderover><msubsup><mi>λ</mi><mi>E</mi><mi>ℓ</mi></msubsup><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><msub><mi>M</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mrow><mn>16</mn><msub><mi>A</mi><mi>K</mi></msub></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>A</mi><msub><mi>n</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></msub><msub><mi>A</mi><mi>K</mi></msub></mfrac></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+M_{ij}&amp;=\lambda_E M_{i,j-1}+a_{ij}, &amp; n_{ij}&amp;=\sum_{\ell=1}^{j}\mathbf 1\{a_{i\ell}&gt;0\}\\
+A_m&amp;=\sum_{\ell=0}^{m-1}\lambda_E^\ell, &amp; X_{ij}&amp;=\frac{M_{ij}}{16A_K},\quad w_{ij}=\frac{A_{n_{ij}}}{A_K}
+\end{aligned}
+</annotation></semantics></math></p>
+</blockquote>
+</div>
+</div>
 </section>
-<section id="correlation-between-toxicity-and-weight-response" class="slide level2 methods joint-design">
-<h2>Correlation between toxicity and weight response</h2>
-<p>Each participant keeps the <strong>same pair of effects</strong> across visits. The model estimates their correlation.</p>
+<section id="correlation-between-toxicity-and-efficacy" class="slide level2 methods joint-design joint-intro correlation-layout">
+<h2>Correlation between toxicity and efficacy</h2>
 <div class="method-grid notation-grid">
 <div class="method-panel">
-<p><span class="panel-heading">Joint model notation</span></p>
+<p><span class="panel-heading">Patient effects</span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -673,87 +592,63 @@ X_{ij}&amp;=\frac{M_{ij}}{16 A_K}, &amp; w_{ij}&amp;=\frac{A_{n_{ij}}}{A_K}.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>σ</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\sigma_T,\ \sigma_E</annotation></semantics></math></td>
-<td style="text-align: left;">Standard deviations of the effects</td>
+<td style="text-align: left;">Their population standard deviations</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>,</mo><mspace width="0.222em"></mspace><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">\rho,\ \Sigma</annotation></semantics></math></td>
-<td style="text-align: left;">Correlation and covariance matrix of the effects</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mn>2</mn></msub><annotation encoding="application/x-tex">N_2</annotation></semantics></math></td>
-<td style="text-align: left;">Bivariate normal distribution</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">B_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Joint posterior of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> before cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>e</mi></mrow><annotation encoding="application/x-tex">y,\ e</annotation></semantics></math></td>
-<td style="text-align: left;">Grade and response indicator</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{ijy},\ q_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Probability of grade <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and probability of response if alive</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math></td>
+<td style="text-align: left;">Correlation between the two effects</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>Each patient keeps the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> across cycles.</li>
+</ul>
 </div>
 <div class="method-panel">
-<p><span class="panel-heading">Persistent patient effects</span></p>
+<p><span class="panel-heading">Hierarchical prior for the patient effects</span></p>
 <blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><mo>,</mo><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mo>∼</mo><msub><mi>N</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi mathvariant="normal">Σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>σ</mi><mi>T</mi><mn>2</mn></msubsup></mtd><mtd columnalign="center" style="text-align: center"><mi>ρ</mi><msub><mi>σ</mi><mi>T</mi></msub><msub><mi>σ</mi><mi>E</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ρ</mi><msub><mi>σ</mi><mi>T</mi></msub><msub><mi>σ</mi><mi>E</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>σ</mi><mi>E</mi><mn>2</mn></msubsup></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
-b_i=(b_{Ti},b_{Ei})^\top\sim N_2(0,\Sigma),\quad
-\Sigma=\begin{pmatrix}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><msub><mi>σ</mi><mi>T</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>E</mi></msub><mo>,</mo><mi>ρ</mi><mo>∼</mo><msub><mi>N</mi><mn>2</mn></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>𝟎</mn><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>σ</mi><mi>T</mi><mn>2</mn></msubsup></mtd><mtd columnalign="center" style="text-align: center"><mi>ρ</mi><msub><mi>σ</mi><mi>T</mi></msub><msub><mi>σ</mi><mi>E</mi></msub></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>ρ</mi><msub><mi>σ</mi><mi>T</mi></msub><msub><mi>σ</mi><mi>E</mi></msub></mtd><mtd columnalign="center" style="text-align: center"><msubsup><mi>σ</mi><mi>E</mi><mn>2</mn></msubsup></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+b_i=\begin{pmatrix}b_{Ti}\\b_{Ei}\end{pmatrix},\qquad
+b_i\mid\sigma_T,\sigma_E,\rho\sim N_2\!\left(
+\mathbf 0,\begin{pmatrix}
 \sigma_T^2&amp;\rho\sigma_T\sigma_E\\
 \rho\sigma_T\sigma_E&amp;\sigma_E^2
-\end{pmatrix}
+\end{pmatrix}\right)
 </annotation></semantics></math></p>
 </blockquote>
-<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho&gt;0</annotation></semantics></math>, participants more likely to respond also tend to have higher toxicity risk. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho&lt;0</annotation></semantics></math>, the association reverses.</p>
-<p><span class="panel-heading">Joint prediction for a fully delivered dose</span></p>
-<p>For grades 0–4, multiply within each posterior draw, then average.</p>
+<p><span class="panel-heading">Hyperpriors</span></p>
+<ul>
+<li><p>Independent half-normal priors for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.</p></li>
+<li><p>LKJ(2) prior favors correlations near zero and allows either sign.</p></li>
+</ul>
 <blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>y</mi><mo>,</mo><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>e</mi><mo>∣</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mspace width="0.167em"></mspace><msubsup><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow><mi>e</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><mi>e</mi></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
-P(Y_{T,ij}=y,E_{ij}=e\mid H_{ij},d)=
-\int p_{ijy}\,q_{ij}^{e}(1-q_{ij})^{1-e}\,dB_{ij}
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>,</mo><msub><mi>σ</mi><mi>E</mi></msub><mover><mo>∼</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></mover><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">|</mo><mspace width="0.222em"></mspace><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msubsup><mi>s</mi><mi>b</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="postfix">|</mo><mspace width="1.0em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
+\sigma_T,\sigma_E\overset{\mathrm{ind}}{\sim}\ \lvert\ N(0,s_b^2)\ \rvert \quad
+p(\rho)=\tfrac{3}{4}(1-\rho^2),\quad -1&lt;\rho&lt;1
 </annotation></semantics></math></p>
 </blockquote>
-<p>For grade 5 (death), only the grade contributes to the likelihood.</p>
 </div>
 </div>
-<div class="callout-line">
-<p><strong>Illustration with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">\rho=0.6</annotation></semantics></math>.</strong> Two participants had grade 0 at 2&nbsp;mg. At 4&nbsp;mg, predicted grade 4–5 risk is <strong>0.828%</strong> for the nonresponder and <strong>1.087%</strong> for the responder. Only the first passes an illustrative 1% cycle limit.</p>
+<div style="height: 0.5em;">
+
 </div>
-<aside class="notes">
-<p><strong>Notes</strong></p>
-<ul>
-<li>Draw independent pairs across participants and retain each pair across visits. The efficacy contribution is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>b</mi><mrow><mi>E</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_{ij}b_{Ei}</annotation></semantics></math>, so its covariance with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>T</mi><mi>i</mi></mrow></msub><annotation encoding="application/x-tex">b_{Ti}</annotation></semantics></math> at a fixed loading is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>ρ</mi><msub><mi>σ</mi><mi>T</mi></msub><msub><mi>σ</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">w_{ij}\rho\sigma_T\sigma_E</annotation></semantics></math> before observing outcomes. The correlation describes latent effects, not the raw outcomes.</li>
-<li>The proposal gives the two positive standard deviations independent half-normal priors with scale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>b</mi></msub><annotation encoding="application/x-tex">s_b</annotation></semantics></math>. It uses an LKJ prior of shape 2 for the correlation, with density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tfrac34(1-\rho^2)</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,1)</annotation></semantics></math>. The scale 0.75 is a starting value for prior predictive checks only.</li>
-<li>For a fully delivered cycle, assume independent residual innovations given history, parameters and patient effects among survivors. The grade mass is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mo>,</mo><mi>y</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">p_{ijy}=F_{ijy}-F_{ij,y+1}</annotation></semantics></math>. Multiply the factors within each posterior draw before averaging. A living off-treatment visit contributes only the response factor.</li>
-<li>The two-cycle illustration holds the population parameters fixed with both scales equal to one and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>E</mi></msub><mo>=</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">\lambda_E=0.7</annotation></semantics></math>. Both people had the same grade and dose. Only the cycle-1 response differs. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\rho=0</annotation></semantics></math>, both 4&nbsp;mg risks are 0.879%. The 1% limit serves only to illustrate eligibility.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Multicycle_joint_titration.md, §§3–5 and §9, worked next-cycle decision.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<div class="posterior-row">
+<p><span class="panel-heading">Posterior prediction for a fully delivered dose</span></p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>y</mi><mo>,</mo><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>e</mi><mo>∣</mo><mi>d</mi><mo>,</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∬</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mspace width="0.167em"></mspace><msubsup><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow><mi>e</mi></msubsup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mrow><mn>1</mn><mo>−</mo><mi>e</mi></mrow></msup><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>b</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(Y_{T,ij}=y,Y_{E,ij}=e\mid d,\mathcal D)
+=\iint p_{ijy}\,q_{ij}^{e}(1-q_{ij})^{1-e}\,
+p(\theta,b_i\mid\mathcal D)\,d\theta\,db_i .
+</annotation></semantics></math></p>
+</blockquote>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>T</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">Y_T = 0,1,2,3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>i</mi><mi>j</mi><mi>y</mi></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>y</mi><mo>∣</mo><mi>d</mi><mo>,</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p_{ijy} = P(Y_{T,ij} = y \mid d, \mathcal D)</annotation></semantics></math>. Grade 4 and 5 contributes only the drop-out probability.</p>
+</div>
 </section>
-<section id="clinical-eligibility-and-predictive-safety-limits" class="slide level2 methods joint-design joint-safety">
-<h2>Clinical eligibility and predictive safety limits</h2>
-<p>Opening a new level requires <strong>trial-wide safety review</strong>. A clinician may stop dosing at any visit.</p>
+<section id="safety-rules" class="slide level2 methods joint-design decision">
+<h2>Safety Rules</h2>
 <div class="method-grid notation-grid">
 <div class="method-panel">
-<p><span class="panel-heading">Safety notation</span></p>
+<p><span class="panel-heading">Risk limits</span></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -767,313 +662,252 @@ P(Y_{T,ij}=y,E_{ij}=e\mid H_{ij},d)=
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>k</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>d</mi></mrow><annotation encoding="application/x-tex">h,\ k,\ d</annotation></semantics></math></td>
-<td style="text-align: left;">Pre-cycle state, last dose level and candidate dose</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math></td>
+<td style="text-align: left;">1 if grade 4–5 toxicity occurs in any treated cycle, 0 otherwise</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒞</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal C_j(h)</annotation></semantics></math></td>
-<td style="text-align: left;">Clinically permitted doses</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\pi_1</annotation></semantics></math></td>
+<td style="text-align: left;">Risk limit for one cycle</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">F_{ij4},\ B_{ij}</annotation></semantics></math></td>
-<td style="text-align: left;">Conditional grade 4–5 risk and current joint posterior</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r_j(h,d)</annotation></semantics></math></td>
-<td style="text-align: left;">Predictive grade 4–5 risk this cycle</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>π</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\pi_1,\ \pi_2</annotation></semantics></math></td>
-<td style="text-align: left;">Cycle and course risk limits</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\pi_2</annotation></semantics></math></td>
+<td style="text-align: left;">Risk limit for the full course</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>j</mi></msub><annotation encoding="application/x-tex">c_j</annotation></semantics></math></td>
-<td style="text-align: left;">Remaining course risk allowance</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal A_j(h)</annotation></semantics></math></td>
-<td style="text-align: left;">Doses that pass both risk limits</td>
-</tr>
-</tbody>
-</table>
-<div class="small">
-<p>The <strong>course target</strong> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Z</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>π</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">P(Z_i=1)\le\pi_2</annotation></semantics></math>.</p>
-<p><strong>If no dose qualifies</strong>, pause enrollment for review at entry. At later visits, end dosing and follow survivors with consent.</p>
-</div>
-</div>
-<div class="method-panel">
-<p><span class="panel-heading">Clinical review before the next dose</span></p>
-<p><strong>Grades 0–2.</strong> If cleared, stay or rise one level up to 16&nbsp;mg. Symptoms may require a hold. Stop if they persist to the next decision.</p>
-<p><strong>Grade 3.</strong> Hold dosing. After timely recovery and clearance, resume at the previously tolerated level <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> and cap dosing there. Stop for grade 3 at 2&nbsp;mg, recurrence during rescue or no safe restart.</p>
-<p><strong>Grades 4–5.</strong> Stop dosing immediately. Continue follow-up after grade 4 when feasible. Grade 5 ends follow-up at death.</p>
-<p><span class="panel-heading">Risk limits for routine and rescue doses</span></p>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo>∫</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>B</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>π</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>d</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>:</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="1.0em"></mspace><mtext mathvariant="normal">if no grade 4–5 event occurs.</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">
-\begin{aligned}
-r_j(h,d)&amp;=\int F_{ij4}(h,d,b_i,\theta)\,dB_{ij},\qquad c_1=\pi_2\\
-\mathcal A_j(h)&amp;=\{d\in\mathcal C_j(h):r_j(h,d)&lt;\pi_1,\ r_j(h,d)\le c_j\}\\
-c_{j+1}&amp;=\frac{c_j-r_j(h,d)}{1-r_j(h,d)}\quad\text{if no grade 4–5 event occurs.}
-\end{aligned}
-</annotation></semantics></math></p>
-</blockquote>
-</div>
-</div>
-<div class="small">
-<p>Slides 7–18 use the earlier three-dose design with a dose-delivery objective and recurrent dose-limiting toxicities (DLTs).</p>
-</div>
-<aside class="notes">
-<p><strong>Notes</strong></p>
-<ul>
-<li>These are proposed simulation rules. Clinicians may stop dosing at any time. Check willingness, medical clearance and protocol exclusions before any rechallenge. Opening a new level requires aggregate safety review. The limits and trial pause criteria need clinical input.</li>
-<li>At entry only 2&nbsp;mg is available. A standing rescue ceiling overrides routine escalation. Persistent symptoms can preclude an increase even at a low grade. If a grade 3 event occurs at 2&nbsp;mg, if timely recovery or clearance fails, or if no safe prior level exists, end dosing.</li>
-<li>A planned sequence of 2, 4, 8, 8, 16, 16&nbsp;mg can become 2, 4, 8, 4, 4, 4&nbsp;mg after grade 3 in cycle 3 and timely recovery.</li>
-<li>Given current risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=r_j(h,d)</annotation></semantics></math>, use the same allowance on every event-free branch. The identity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r+(1-r)c_{j+1}=c_j</annotation></semantics></math> bounds the course risk in a coherent predictive tree with no counted events after stopping. Continue safety surveillance. Reassess the bound under refitting, model error and delayed events.</li>
-</ul>
-<p><strong>Sources</strong></p>
-<ul>
-<li>Multicycle_joint_titration.md, §§6–7, 11.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="adaptive-policy-from-cycle-2" class="slide level2 methods policy-example">
-<h2>Adaptive policy from cycle 2</h2>
-<ul>
-<li><strong>Plan</strong> means a deterministic continuation policy. A policy from enrollment covers every reachable history.</li>
-</ul>
-<p><em>Example</em>: Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K=3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>. Cycle 1 was M with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math> at cycle 2. A plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><annotation encoding="application/x-tex">\pi_{h_2}</annotation></semantics></math>:</p>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="1.0em"></mspace><msub><mi>π</mi><msub><mi>h</mi><mn>2</mn></msub></msub><mo>=</mo><mi>S</mi><mo>=</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\pi_{h_2}=(d_2,d_3^{(0)},d_3^{(1)})\quad\text{or}\quad\pi_{h_2}=S=\mathrm{STOP}.
-</annotation></semantics></math></p>
-</blockquote>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">d_3^{(y)}</annotation></semantics></math> is the cycle-3 action if the cycle-2 outcome is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">Y_2=y</annotation></semantics></math>.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Cycle-2 action <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mn>2</mn></msub><annotation encoding="application/x-tex">d_2</annotation></semantics></math></th>
-<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">d_3^{(0)}</annotation></semantics></math> after no DLT</th>
-<th style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><annotation encoding="application/x-tex">d_3^{(1)}</annotation></semantics></math> after DLT and recovery</th>
-<th style="text-align: right;">Policies</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">L</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>L</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{L,M,S\}</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{S\}</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times1=3</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">M</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>L</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{L,M,H,S\}</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>L</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{L,S\}</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4\times2=8</annotation></semantics></math></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">H</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{M,H,S\}</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>M</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{M,S\}</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">3\times2=6</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">S</td>
-<td style="text-align: left;">No cycle 3</td>
-<td style="text-align: left;">No cycle 3</td>
-<td style="text-align: right;">1</td>
-</tr>
-</tbody>
-</table>
-<p>For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math> gives M now, then H if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_2=0</annotation></semantics></math> or L if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math>.</p>
-<ul>
-<li>There are <strong>18 policies</strong> before applying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">p_{\hat\theta}(h,d)\le\tau</annotation></semantics></math> and the inherited risk budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_2</annotation></semantics></math>.</li>
-<li><strong>Working example:</strong> Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math> fixed through slides 7–11. In a learning trial, keep updating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>θ</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat\theta</annotation></semantics></math>.</li>
-</ul>
-<aside class="notes">
-<p>The table exhausts the deterministic choices for these two remaining cycles under the movement and stopping rules, assuming recovery when continuation is possible. STOP is available below the threshold. No probabilities or budget values are specified on this slide. The next slide assigns illustrative probabilities to compare three plans from the same starting state.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="riskvalue-frontier-at-cycle-2" class="slide level2 methods">
-<h2>Risk–value frontier at cycle 2</h2>
-<ul>
-<li>Compare three policies that start with M in cycle 2, using the state on slide 7 and the inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math>.</li>
-</ul>
-<div class="method-grid cycle-two-example">
-<div class="method-panel">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/teaching-frontier-1.png" class="quarto-figure quarto-figure-center" width="710"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<div class="method-panel">
-<p><span class="panel-heading">Plan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math></span> Given M in cycle 2</p>
-<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_2=0</annotation></semantics></math> (90%), give H in cycle 3.</p>
-<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math> (10%) give L, with a 12% chance of a second DLT.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>G</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.2</mn><mi>%</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>V</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>20</mn><mo>+</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>48</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">g</mi></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
-\begin{aligned}
-G&amp;=0.10(0.12)=1.2\%,\\
-V&amp;=20+0.90(30)+0.10(10)=48\ \mathrm{mg}.
-\end{aligned}
-</annotation></semantics></math></p>
-<ul>
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,M,L)</annotation></semantics></math> have the same risk. The first has higher expected delivery, so it dominates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>M</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,M,L)</annotation></semantics></math>.</p></li>
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,S)</annotation></semantics></math> trades 1 mg of expected delivery for zero threshold risk.</p></li>
-</ul>
-</div>
-</div>
-<aside class="notes">
-<p>Each point is one fixed continuation policy from the same state at cycle 2. Its mapping is fixed, but its realized doses depend on the cycle-2 outcome. A fixed logistic example that produces these probabilities uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x(L),x(M),x(H)=(0,1,2)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\hat\beta=0.5</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>η</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat\eta=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>α</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.10</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\hat\alpha=\operatorname{logit}(0.10)-0.5</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>γ</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mover><mi>α</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\hat\gamma=\operatorname{logit}(0.12)-\hat\alpha</annotation></semantics></math>. All administered actions in the three plans pass the 20% next-DLT limit, with recovery before retreatment. With zero prior DLTs at cycle 2 and one cycle left after it, the no-DLT branch cannot reach the threshold. The vertical line is the inherited cycle-2 budget derived on slide 10. The plot compares only these three plans from the 18 on the previous slide.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="backward-recursion-from-cycle-3-to-cycle-2" class="slide level2 methods frontier-recursion">
-<h2>Backward recursion from cycle 3 to cycle 2</h2>
-<p>Same example.</p>
-<p><strong>1. Terminal values after cycle 3.</strong> Future dose 0. Terminal risk is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> if the patient reached 2 DLTs and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> otherwise.</p>
-<p><strong>2. Compute the two cycle-3 frontiers.</strong> Use the terminal risks from step 1 to score each allowed cycle-3 action.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Cycle-2 outcome</th>
-<th style="text-align: left;">Cycle-3 state</th>
-<th style="text-align: left;">Cycle-3 frontier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>G</mi><mi>y</mi></msub><mo>,</mo><msub><mi>V</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(G_y,V_y)</annotation></semantics></math></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">No DLT (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_2=0</annotation></semantics></math>)</td>
-<td style="text-align: left;">0 prior DLTs. One DLT cannot reach 2.</td>
-<td style="text-align: left;">H gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,30)</annotation></semantics></math> and dominates other cycle-3 options.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">DLT (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y_2=1</annotation></semantics></math>)</td>
-<td style="text-align: left;">1 prior DLT. After recovery, L or STOP.</td>
-<td style="text-align: left;">L gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo>,</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.12,10)</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.88</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.12</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">0.88(0)+0.12(1)=0.12</annotation></semantics></math>. STOP gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>.</td>
+<td style="text-align: left;">Risk allowance at the start of cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math></td>
 </tr>
 </tbody>
 </table>
 <div style="height: 0.4em;">
 
 </div>
-<p><strong>3. Return to cycle 2.</strong> Pair H from the no-DLT frontier with <strong>each</strong> option from the DLT frontier.</p>
+<p><span class="panel-heading">Non-increasing Risk budget</span></p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c_j-c_{j+1}=r_j(1-c_{j+1})\geq 0.
+</annotation></semantics></math></p>
+</blockquote>
+<ul>
+<li>Observing a favorable outcome does not erase that previously accepted risk. (I am not sure if this rule is necessary.)</li>
+</ul>
+</div>
+<div class="method-panel">
+<p><span class="panel-heading">Posterior risk for a candidate dose</span></p>
+<ul>
+<li>For dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> in the current state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, the toxicity model gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>4</mn><mo>∣</mo><mi>d</mi><mo>,</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{ij4} = P(Y_{T,ij} = 4 \mid d, \mathcal D)</annotation></semantics></math>.</li>
+</ul>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∬</mo><msub><mi>F</mi><mrow><mi>i</mi><mi>j</mi><mn>4</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>b</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
+r_j(h,d)=\iint F_{ij4}(h,d,\theta,b_i)\,
+p(\theta,b_i\mid\mathcal D)\,d\theta\,db_i
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.4em;">
+
+</div>
+<p><span class="panel-heading">2 Safety Rules</span></p>
+<ul>
+<li>The predicted risk must satisfy both limits.</li>
+</ul>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><msub><mi>π</mi><mn>1</mn></msub><mspace width="2.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="2.0em"></mspace><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>c</mi><mi>j</mi></msub><mspace width="1.0em"></mspace><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>π</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">
+r_j(h,d)&lt;\pi_1\qquad\text{and}\qquad r_j(h,d)\le c_j \quad c_1 = \pi_2
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.4em;">
+
+</div>
+<p><span class="panel-heading">Risk budget for the next cycle</span></p>
+<ul>
+<li>After observing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>T</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(Y_{T,ij}, Y_{E,ij})</annotation></semantics></math>, use the predicted risk of given dose</li>
+</ul>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+c_{j+1}=\frac{c_j-r_j(h,d)}{1-r_j(h,d)}
+</annotation></semantics></math></p>
+</blockquote>
+</div>
+</div>
+</section>
+<section id="admissible-doses-for-the-next-cycle" class="slide level2 methods joint-design decision action-set comparison">
+<h2>Admissible doses for the next cycle</h2>
+<p><span class="panel-heading">Safety screening at the next visit</span></p>
+<ul>
+<li>At the updated state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>′</mo></msup><annotation encoding="application/x-tex">h'</annotation></semantics></math>, the admissible set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒜</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal A_{j+1}(h')</annotation></semantics></math> is:</li>
+</ul>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒜</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>d</mi><mo>∈</mo><msub><mi>𝒞</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>:</mo><mspace width="1.0em"></mspace><msub><mi>r</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><msub><mi>π</mi><mn>1</mn></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>r</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal A_{j+1}(h')=
+\left\{d\in\mathcal C_{j+1}(h'):\quad r_{j+1}(h',d)&lt;\pi_1,\quad r_{j+1}(h',d)\le c_{j+1}\right\}.
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.65em;">
+
+</div>
+<p><span class="panel-heading">Permitted moves between adjacent cycles</span></p>
+<ul>
+<li>Order the doses as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>&lt;</mo><mi>⋯</mi><mo>&lt;</mo><msub><mi>d</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">d_1&lt;\cdots&lt;d_L</annotation></semantics></math>. If the patient received <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>k</mi></msub><annotation encoding="application/x-tex">d_k</annotation></semantics></math> in cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">S_{ij}</annotation></semantics></math> is the severe toxicity category.</li>
+</ul>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">(grades 0–2)</mtext></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">{</mo><msub><mi>d</mi><mi>k</mi></msub><mo>,</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">Stay or escalate one level</mtext></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">(grade 3)</mtext></mtd><mtd columnalign="left" style="text-align: left"><mo stretchy="false" form="prefix">{</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>d</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">Stay or de-escalate one level</mtext></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>2</mn><mspace width="0.222em"></mspace><mtext mathvariant="normal">(grades 4–5)</mtext></mtd><mtd columnalign="left" style="text-align: left"><mi>⌀</mi></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">End dosing</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{array}{lll}
+S_{ij}=0\ \text{(grades 0–2)} &amp; \{d_k,d_{k+1}\} &amp; \text{Stay or escalate one level}\\
+S_{ij}=1\ \text{(grade 3)}   &amp; \{d_{k-1},d_k\} &amp; \text{Stay or de-escalate one level}\\
+S_{ij}=2\ \text{(grades 4–5)} &amp; \varnothing &amp; \text{End dosing}
+\end{array}
+</annotation></semantics></math></p>
+</blockquote>
+</section>
+<section id="posterior-prediction-and-the-q-function" class="slide level2 methods joint-design decision comparison">
+<h2>Posterior prediction and the Q-function</h2>
+<p><span class="panel-heading">1. Predict each outcome for a safe dose</span></p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">d\in\mathcal A_j(h)</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>,</mo><msub><mi>Y</mi><mrow><mi>E</mi><mo>,</mo><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_{ij} = (S_{ij}, Y_{E,ij})</annotation></semantics></math>. Given the available data <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝒟</mi><annotation encoding="application/x-tex">\mathcal D</annotation></semantics></math>, the predicted probability of each outcome:</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>O</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∬</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>θ</mi><mspace width="0.167em"></mspace><mi>d</mi><msub><mi>b</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_j(O_{ij} = o\mid h,d)=\iint P(o\mid h,d,\theta,b_i)\,
+p(\theta,b_i\mid\mathcal D)\,d\theta\,db_i .
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.4em;">
+
+</div>
+<p><span class="panel-heading">2. Update the posterior for each possible outcome</span></p>
+<p>After grades 0–3, update the history and risk allowance to form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><annotation encoding="application/x-tex">h'_o</annotation></semantics></math></p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><mi>𝒟</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>o</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>,</mo><msub><mi>b</mi><mi>i</mi></msub><mo>∣</mo><mi>𝒟</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p(\theta,b_i\mid\mathcal D,d,o)=
+\frac{P(o\mid h,d,\theta,b_i)\,p(\theta,b_i\mid\mathcal D)}
+{P_j(o\mid h,d)} .
+</annotation></semantics></math></p>
+</blockquote>
+<div style="height: 0.4em;">
+
+</div>
+<p><span class="panel-heading">3. Average the continuation values</span></p>
+<p>Let <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_{j+1}(h'_o)</annotation></semantics></math> be the best expected course utility</strong> after observing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>. The value of giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> now is</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝔼</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>o</mi></munder><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_j(h,d)=\mathbb E\!\left[V_{j+1}(h'_o)\mid h,d\right]
+=\sum_o P_j(o\mid h,d)\,V_{j+1}(h'_o).
+</annotation></semantics></math></p>
+</blockquote>
+</section>
+<section id="backward-induction-and-adaptive-dose-assignment" class="slide level2 methods joint-design decision comparison">
+<h2>Backward induction and adaptive dose assignment</h2>
+<p><span class="panel-heading">1. Compute the final-cycle Q-values</span></p>
+<p>For each patient, score response <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>E</mi></msub><annotation encoding="application/x-tex">Y_E</annotation></semantics></math> and course toxicity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> once. For each safe cycle-6 dose, average over the four endpoint pairs.</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn><mo>+</mo><mn>60</mn><msub><mi>Y</mi><mi>E</mi></msub><mo>−</mo><mn>40</mn><mi>Z</mi><mo>−</mo><mn>40</mn><msub><mi>Y</mi><mi>E</mi></msub><mi>Z</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mn>6</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>e</mi><mo>,</mo><mi>z</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>U</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>=</mo><mi>e</mi><mo>,</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U(Y_E,Z)=40+60Y_E-40Z-40Y_E Z,\qquad
+Q_6(h,d)=\sum_{e,z\in\{0,1\}} U(e,z)\,P(Y_E=e,Z=z\mid h,d).
+</annotation></semantics></math></p>
+</blockquote>
+<p><span class="panel-heading">2. Work backward from cycle 5 to the current visit</span></p>
+<p>For each outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi><annotation encoding="application/x-tex">o</annotation></semantics></math>, the best eligible dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> determines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_{j+1}(h'_o)</annotation></semantics></math>. Average these values using the outcome probabilities for the current dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.</p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>o</mi></munder><msub><mi>P</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><munder><mi mathvariant="normal">max</mi><mrow><mi>a</mi><mo>∈</mo><msub><mi>𝒜</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>Q</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_j(h,d)=\sum_o P_j(o\mid h,d)\,
+\max_{a\in\mathcal A_{j+1}(h'_o)} Q_{j+1}(h'_o,a).
+</annotation></semantics></math></p>
+</blockquote>
+<p>When dosing ends, use the expected week-24 utility without further treatment in place of the maximum. Death scores zero.</p>
+<p><span class="panel-heading">3. Assign only the current dose</span></p>
+<blockquote>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">max</mi></mrow><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mspace width="0.222em"></mspace><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>V</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>Q</mi><mi>j</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d_j^*(h)\in\underset{d\in\mathcal A_j(h)}{\arg\max}\ Q_j(h,d),\qquad
+V_j(h)=Q_j\bigl(h,d_j^*(h)\bigr).
+</annotation></semantics></math></p>
+</blockquote>
+<p>Choose the lower dose in a tie. After observing the outcome, refit the model and repeat for the remaining cycles.</p>
+</section>
+<section id="adaptive-dose-assignment-over-six-cycles" class="slide level2 methods joint-design decision path-example">
+<h2>Adaptive dose assignment over six cycles</h2>
+<p><strong>Assign one dose at a time.</strong> Use the observed grade and weight to update the model before the next visit.</p>
+<p><span class="panel-heading">Illustrative course with a grade 3 event in cycle 3</span></p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Cycle-3 pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>,</mo><msubsup><mi>d</mi><mn>3</mn><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(d_3^{(0)},d_3^{(1)})</annotation></semantics></math></th>
-<th style="text-align: left;">Cycle-2 risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><msub><mi>G</mi><mn>0</mn></msub><mo>+</mo><mn>0.10</mn><msub><mi>G</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">0.90G_0+0.10G_1</annotation></semantics></math></th>
-<th style="text-align: left;">Cycle-2 value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.90</mn><msub><mi>V</mi><mn>0</mn></msub><mo>+</mo><mn>0.10</mn><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">20+0.90V_0+0.10V_1</annotation></semantics></math></th>
+<th style="text-align: left;">Treatment history</th>
+<th style="text-align: center;">Cycle 1</th>
+<th style="text-align: center;">Cycle 2</th>
+<th style="text-align: center;">Cycle 3</th>
+<th style="text-align: center;">Cycle 4</th>
+<th style="text-align: center;">Cycle 5</th>
+<th style="text-align: center;">Cycle 6</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">H, STOP</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.90(0)+0.10(0)=0\%</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>47</mn></mrow><annotation encoding="application/x-tex">20+0.90(30)+0.10(0)=47</annotation></semantics></math> mg</td>
+<td style="text-align: left;">Reference plan (mg)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">16</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">H, L</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.90(0)+0.10(0.12)=1.2\%</annotation></semantics></math></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">20+0.90(30)+0.10(10)=48</annotation></semantics></math> mg</td>
+<td style="text-align: left;">Delivered dose (mg)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Grade at cycle end</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Next options (mg)</td>
+<td style="text-align: center;">2 or 4</td>
+<td style="text-align: center;">4 or 8</td>
+<td style="text-align: center;"><strong>4 or 8</strong></td>
+<td style="text-align: center;"><strong>4 or 8</strong></td>
+<td style="text-align: center;">8 or 16</td>
+<td style="text-align: center;">End</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_M(h_2)</annotation></semantics></math> is the set of nondominated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(G,V)</annotation></semantics></math> pairs at the cycle-2 state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math>. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>M</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>47</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mn>0.012</mn><mo>,</mo><mn>48</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">F_M(h_2)=\{(0,47),(0.012,48)\}</annotation></semantics></math>.</p>
-</blockquote>
-</section>
-<section id="branch-budget-allocation-and-inheritance" class="slide level2 methods budget-teaching">
-<h2>Branch budget allocation and inheritance</h2>
-<ul>
-<li><p>For outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, the child risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mi>y</mi><mo>*</mo></msubsup><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msup><mi>d</mi><mo>*</mo></msup><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><msubsup><mi>π</mi><mi>y</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G_y^*=G(T(h_j,d^*,y),\pi_y^*)</annotation></semantics></math> is conditional on the <strong>successor state</strong>.</p>
-<p>The parent risk averages the two child risks.</p></li>
-</ul>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><msubsup><mi>G</mi><mi>y</mi><mo>*</mo></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msubsup><mi>G</mi><mn>0</mn><mo>*</mo></msubsup><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><msubsup><mi>G</mi><mn>1</mn><mo>*</mo></msubsup><mo>=</mo><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msup><mi>π</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-b_{j+1}^{(y)}=G_y^*,\qquad
-(1-p_j)G_0^*+p_jG_1^*=G(h_j,\pi^*)\le b_j .
-</annotation></semantics></math></p>
-</blockquote>
-<div class="method-grid budget-teaching-grid">
+<div class="method-grid path-columns">
 <div class="method-panel">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="Model_based_Q_clinician_slides_files/figure-revealjs/illustrative-budget-path-1.png" class="quarto-figure quarto-figure-center" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="small">
-<p><strong>Reading the graph.</strong> Points show budgets at cycle entry. Green indicates no DLT and gold indicates a DLT. Solid lines follow the observed path. Dashed lines show the other outcomes.</p>
-<p><strong>From 5% to 1.2% to 12%.</strong> No DLT in cycle 1 carries 1.2% into cycle 2. A DLT in cycle 2 carries 12% into cycle 3, the modeled chance of a second DLT at L. Without a cycle-2 DLT, the final-cycle budget would be 0% because two DLTs would still be needed. The 12% branch occurs only 10% of the time, so its weighted contribution is 1.2%.</p>
-</div>
+<p><span class="panel-heading">Cycle 4 after grade 3</span></p>
+<p>After recovery, the participant can stay at 8&nbsp;mg or reduce to 4&nbsp;mg. Both pass the safety checks. In this example, <strong>4&nbsp;mg has higher expected utility</strong>.</p>
 </div>
 <div class="method-panel">
-<p><span class="panel-heading">Cycle 1. Origin of the cycle-2 budget</span></p>
-<p>M at cycle 1 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_1=10\%</annotation></semantics></math>. The no-DLT child uses the 1.2% risk of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>M</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(M,H,L)</annotation></semantics></math>. The DLT child gives L, with 12% risk of a second DLT, then stops.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>1.2</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2.28</mn><mi>%</mi><mo>≤</mo><mn>5</mn><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
-0.90(1.2\%)+0.10(12\%)=2.28\%\le 5\%.
-</annotation></semantics></math></p>
-<p><strong>Observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Y_1=0</annotation></semantics></math> and carry forward <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math></strong>.</p>
-<p><span class="panel-heading">Cycle 2. Risk for each cycle-3 branch</span></p>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">p_2=10\%</annotation></semantics></math>. With one cycle left, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mn>0</mn><mo>*</mo></msubsup><mo>=</mo><mn>0</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">G_0^*=0\%</annotation></semantics></math> because two DLTs are needed. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mn>1</mn><mo>*</mo></msubsup><mo>=</mo><mn>12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">G_1^*=12\%</annotation></semantics></math> is the chance of a second DLT at L.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>12</mn><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.2</mn><mi>%</mi><mo>=</mo><msub><mi>b</mi><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
-0.90(0\%)+0.10(12\%)=1.2\%=b_2.
-</annotation></semantics></math></p>
+<p><span class="panel-heading">Cycle 5 after grade 1</span></p>
+<p>The participant can stay at 4&nbsp;mg or increase to 8&nbsp;mg. Both pass again, and <strong>8&nbsp;mg now has higher expected utility</strong>. The participant steps back up.</p>
 </div>
+</div>
+<div class="callout-line">
+<p>The same doses compete at both visits. Updated outcomes and a shorter remaining course can reverse their Q-value ranking.</p>
 </div>
 <aside class="notes">
-<p>The tree shows a feasible illustrative policy. Other first actions need their own optimization. Before observing each outcome, calculate both budgets from the selected policy’s child continuations, leaving unused capacity unallocated. After observation, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msubsup><mi>b</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">b_{j+1}=b_{j+1}^{(Y_j)}</annotation></semantics></math> and update the state. At termination, the budget covers the threshold indicator. Under the fixed working law, iterating the weighted budget inequality gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>K</mi></msub><mo>≥</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><msubsup><mi>E</mi><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>π</mi></msubsup><mo stretchy="false" form="prefix">[</mo><msub><mi>b</mi><mrow><mi>K</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">]</mo><mo>≤</mo><msub><mi>b</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">P_{\hat\theta}^{\pi}(N_K\ge m)\le E_{\hat\theta}^{\pi}[b_{K+1}]\le b_1</annotation></semantics></math>. With model updates, the inherited budget can become infeasible. The fixed-law argument does not establish course-wide control for a refitting design.</p>
+<p><strong>Notes</strong></p>
+<ul>
+<li>The planned and delivered sequences follow the motivating example. The other grades and rankings are illustrative assumptions. The options row lists the movements allowed by the observed grade before the safety checks, subject to clinical review, recovery and opened levels.</li>
+<li>If one option fails either risk check, give the remaining eligible dose. If neither qualifies, end dosing. If grade 4 or 5 occurs, end dosing immediately. Record the selected dose, exclusions and clinical overrides at each decision.</li>
+</ul>
+<p><strong>Sources</strong></p>
+<ul>
+<li>Six-cycle dose sequences from the trial presentation, with the revised category rules.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1086,72 +920,81 @@ b_{j+1}^{(y)}=G_y^*,\qquad
           display:block!important;
       }</style></aside>
 </section>
-<section id="q-function-and-optimal-dose-selection" class="slide level2 methods q-teaching">
-<h2>Q-function and optimal dose selection</h2>
-<ul>
-<li>For each safe <em>first dose</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, find the highest expected delivery among continuations that fit the current budget.</li>
-</ul>
-<blockquote>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msub><mi>F</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi>G</mi><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></mtd></mtr></mtable></munder><mi>V</mi><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>d</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><munder><mi mathvariant="normal">max</mi><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>S</mi><mo stretchy="false" form="postfix">}</mo></mrow></munder><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
-Q(h_j,b_j,d)=
-\max_{\substack{(G,V)\in F_d(h_j)\\G\le b_j}} V,\qquad
-d^*(h_j,b_j)\in
-\arg\max_{d\in\mathcal A_{\mathrm{safe}}(h_j)\cup\{S\}} Q(h_j,b_j,d).
+<section id="the-adaptive-trial-from-enrollment-to-week-24" class="slide level2 methods joint-design decision overview-trial">
+<h2>Adaptive dose assignment over six four-week cycles</h2>
+<div class="entry-rule">
+<p><strong>Enrollment</strong> &nbsp; Record baseline weight   <strong>Starting dose</strong> &nbsp; 2&nbsp;mg if safe   <strong>Initial allowance</strong> &nbsp; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>π</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">c_1=\pi_2</annotation></semantics></math>   <strong>Levels</strong> &nbsp; 2, 4, 8, 16&nbsp;mg</p>
+</div>
+<div class="trial-path">
+<div class="trial-step">
+<div class="symbol"><svg viewbox="0 0 48 48" aria-hidden="true"><path d="M7 12h14m10 0h10M7 24h6m10 0h18M7 36h21m10 0h3"></path><circle cx="26" cy="12" r="5"></circle><circle cx="18" cy="24" r="5"></circle><circle cx="33" cy="36" r="5"></circle></svg></div>
+<p><span class="step-title">Set dose options</span></p>
+<p>Prior grade at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>k</mi></msub><annotation encoding="application/x-tex">d_k</annotation></semantics></math></p>
+<p><span class="step-math">0–2 &nbsp; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>k</mi></msub><annotation encoding="application/x-tex">d_k</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">d_{k+1}</annotation></semantics></math></span><br> <span class="step-math">3 &nbsp;&nbsp;&nbsp;&nbsp; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>k</mi></msub><annotation encoding="application/x-tex">d_k</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">d_{k-1}</annotation></semantics></math></span><br> <span class="stop-rule">4–5 &nbsp; Stop dosing</span></p>
+<p>Check recovery and dose bounds.</p>
+</div>
+<div class="trial-step">
+<div class="symbol"><svg viewbox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 11v11c0 10 6 16 17 22 11-6 17-12 17-22V11Z"></path><path d="m16 24 5 5 11-12"></path></svg></div>
+<p><span class="step-title">Screen for risk</span></p>
+<p>Predict grade 4–5 risk for each option.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>&lt;</mo><msub><mi>π</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>c</mi><mi>j</mi></msub></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+r_j(h,d)&amp;&lt;\pi_1\\
+r_j(h,d)&amp;\le c_j
+\end{aligned}
 </annotation></semantics></math></p>
-</blockquote>
-<p><span class="panel-heading">Equivalent Bellman equation for a dose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math></span></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><msub><mi>b</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mover><mi>a</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><munder><mi mathvariant="normal">max</mi><mrow><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>0</mn></msup><mo>,</mo><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><mi>W</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>1</mn></msup><mo>,</mo><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-Q(h_j,b_j,d)=\bar a(h_j,d)+
-\max_{b^{(0)},\,b^{(1)}}\!
-\left\{(1-p_j)W(h^0,b^{(0)})+p_j W(h^1,b^{(1)})\right\}.
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal A_j(h)</annotation></semantics></math> contains doses passing both checks.</p>
+</div>
+<div class="trial-step">
+<div class="symbol"><svg viewbox="0 0 48 48" aria-hidden="true"><rect x="18" y="4" width="12" height="10" rx="2"></rect><path d="M24 14v9M9 32v-9h30v9M24 23v9"></path><circle cx="9" cy="37" r="5"></circle><circle cx="24" cy="37" r="5"></circle><circle cx="39" cy="37" r="5"></circle></svg></div>
+<p><span class="step-title">Compute Q-values</span></p>
+<p>Predict grade and response.<br> Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>7</mn></msub><mo>=</mo><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_7=U(Y_E,Z)</annotation></semantics></math>.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>6</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">t=6,\ldots,j</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>o</mi></munder><msub><mi>P</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>o</mi><mo>∣</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>V</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>h</mi><mi>o</mi><mo>′</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+Q_t(h,d)=\sum_o P_t(o\mid h,d)V_{t+1}(h'_o)
 </annotation></semantics></math></p>
-<p>The branch budgets lie in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>, admit feasible child policies, and satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><msup><mi>b</mi><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≤</mo><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">(1-p_j)b^{(0)}+p_jb^{(1)}\le b_j</annotation></semantics></math>.</p>
-<ul>
-<li><span class="panel-heading">Cycle 2 with inherited budget <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">b_2=1.2\%</annotation></semantics></math> and first dose M</span></li>
-</ul>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Continuation after M</th>
-<th style="text-align: right;">Course risk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math></th>
-<th style="text-align: right;">Expected delivery <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">H after no DLT, STOP after DLT</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0\%</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>47</mn></mrow><annotation encoding="application/x-tex">20+0.90(30)+0.10(0)=47</annotation></semantics></math> mg</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">H after no DLT, L after DLT</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.2\%</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>+</mo><mn>0.90</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">20+0.90(30)+0.10(10)=48</annotation></semantics></math> mg</td>
-</tr>
-</tbody>
-</table>
-<p>Both fit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mn>2</mn></msub><annotation encoding="application/x-tex">b_2</annotation></semantics></math>, so <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo>,</mo><mn>0.012</mn><mo>,</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">Q(h_2,0.012,M)=48</annotation></semantics></math> mg</strong>. To choose the cycle-2 dose, compare this value with Q for the other safe actions, including STOP.</p>
-<aside class="notes">
-<p>Source: current_trial_design.md, sections 7 and 8. For the 48 mg policy, the Bellman continuation values are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>0</mn></msup><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">W(h^0,0)=30</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mn>1</mn></msup><mo>,</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">W(h^1,0.12)=10</annotation></semantics></math>. An action with no feasible continuation has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>−</mi><mi>∞</mi></mrow><annotation encoding="application/x-tex">Q=-\infty</annotation></semantics></math>. Break ties by lower course risk, then by lower current dose.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>Q</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+V_t(h)=\max_{d\in\mathcal A_t(h)}Q_t(h,d)
+</annotation></semantics></math></p>
+</div>
+<div class="trial-step">
+<div class="symbol"><svg viewbox="0 0 48 48" aria-hidden="true"><path d="M10 23 24 9a10.6 10.6 0 0 1 15 15L25 38a10.6 10.6 0 0 1-15-15ZM17 16l15 15M29 12a6 6 0 0 1 7 2"></path></svg></div>
+<p><span class="step-title">Give one dose</span></p>
+<p>Select the best safe dose for this cycle.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo>∈</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>⁡</mo></mrow><mi mathvariant="normal">max</mi></mrow><mrow><mi>d</mi><mo>∈</mo><msub><mi>𝒜</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><mspace width="0.222em"></mspace><msub><mi>Q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+d_j^*\in\underset{d\in\mathcal A_j(h)}{\arg\max}\ Q_j(h,d)
+</annotation></semantics></math></p>
+<p>Prefer the lower dose on ties.</p>
+</div>
+<div class="trial-step">
+<div class="symbol"><svg viewbox="0 0 48 48" aria-hidden="true"><rect x="10" y="7" width="28" height="36" rx="4"></rect><rect x="18" y="4" width="12" height="7" rx="2" fill="#13282b"></rect><path d="M5 26h12l4-8 6 15 4-7h12M16 37h9"></path></svg></div>
+<p><span class="step-title">Observe and refit</span></p>
+<p>Record delivered dose, worst grade and weight.</p>
+<p>Update the joint posterior and patient history.</p>
+</div>
+</div>
+<div class="cycle-return">
+<p><span class="return-label"><strong>Grades 0–3 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">j&lt;6</annotation></semantics></math></strong>   <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mstyle displaystyle="true"><mfrac><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><msubsup><mi>d</mi><mi>j</mi><mo>*</mo></msubsup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">c_{j+1}=\dfrac{c_j-r_j(h,d_j^*)}{1-r_j(h,d_j^*)}</annotation></semantics></math>   Repeat for cycle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math></span></p>
+</div>
+<div class="trial-exits">
+<div class="stop-exit">
+<p><span class="exit-title">Stop dosing</span></p>
+<p>Pause entry if 2&nbsp;mg fails. For grade 4–5 or no safe dose, stop dosing and predict week-24 utility off treatment. Death scores zero.</p>
+</div>
+<div class="score-exit">
+<p><span class="exit-title">Score once at week 24</span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>Y</mi><mi>E</mi></msub><mo>,</mo><mi>Z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn><mo>+</mo><mn>60</mn><msub><mi>Y</mi><mi>E</mi></msub><mo>−</mo><mn>40</mn><mi>Z</mi><mo>−</mo><mn>40</mn><msub><mi>Y</mi><mi>E</mi></msub><mi>Z</mi></mrow><annotation encoding="application/x-tex">U(Y_E,Z)=40+60Y_E-40Z-40Y_E Z</annotation></semantics></math></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mi>E</mi></msub><annotation encoding="application/x-tex">Y_E</annotation></semantics></math> = alive with ≥5% weight loss. &nbsp; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> = any grade 4–5.</p>
+</div>
+</div>
 </section>
-<section id="correct-specification-simulation" class="slide level2 title-slide-custom">
-<h2>Correct-specification simulation</h2>
+<section id="earlier-three-dose-simulation" class="slide level2 title-slide-custom">
+<h2>Earlier three-dose simulation</h2>
 <div class="big-title">
-<p>Correct-specification simulation</p>
+<p>Earlier three-dose simulation</p>
 </div>
 <div class="subtitle">
-<p>30 patients treated under the fixed logistic working model</p>
+<p>These 30-patient runs use the previous dose-delivery objective and recurrent DLT limits. They do not evaluate the six-cycle weight-loss design.</p>
 </div>
 </section>
 <section id="paired-simulation-design-and-parameters" class="slide level2">
